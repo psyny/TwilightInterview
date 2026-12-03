@@ -1,0 +1,707 @@
+# Occultist class rules data (v1). Text fields are Typst markup.
+#
+# The occultist has no points. It learns *secrets*: one at most levels (Secrets column), from one pool.
+# Analysis points (AP, maximum 5) are its resource: some secrets gain them, others spend them.
+#
+# Secret:
+#   id, name, category (see secret_categories), type: passive | action | bonus | exploit,
+#   tags: [...], ap: analysis points spent (omit if none), gain: analysis points gained (omit if none),
+#   ability: INT | WIS | CHA | DEX (for the secret DC, when it has one),
+#   requires: { level, secrets: [ids] }, text
+# Exploit effects (type exploit) are used through the Exploit reaction instead of Subvert.
+# About 70% of secrets are specific (vampires, werewolves, hunters, the dead); the rest are general.
+
+id: occultist
+name: Occultist
+hit_die: d8
+primary: Intelligence, Wisdom or Charisma, and Dexterity
+saves: [DEX, WIS]
+skills:
+  choose: 4
+  from: [Acrobatics, Arcana, Deception, History, Insight, Investigation, Perception, Performance, Persuasion, Religion, Sleight of Hand, Stealth]
+armor: [Light armor]
+weapons: [Simple weapons, Martial weapons that have the Finesse or Light property]
+tools: [Thieves' Tools, "Disguise Kit or Forgery Kit (your choice)"]
+equipment: { a: "Leather Armor, Rapier, Hand Crossbow, 20 Bolts, Thieves' Tools, Burglar's Pack, Book (blank journal), Ink, Ink Pen, Mirror, 12 GP", b_gold: 110 }
+races: [human, dhampir]
+
+analysis:
+  maximum: 5
+
+progression:
+  columns:
+    - { key: level, label: Level }
+    - { key: pb, label: Prof. }
+    - { key: features, label: Features }
+    - { key: secrets, label: Secrets }
+    - { key: subvert, label: Subvert }
+    - { key: forethought, label: Forethought }
+  rows:
+    - { level: 1,  pb: "+2", secrets: 2,  subvert: d4, forethought: 2, features: [Expertise, Occult Cipher, Analysis, The Subject, Scrutinize, Exploit, Secrets] }
+    - { level: 2,  pb: "+2", secrets: 3,  subvert: d4, forethought: 2, features: [Field Notes] }
+    - { level: 3,  pb: "+2", secrets: 4,  subvert: d4, forethought: 2, features: ["Choice Node: The Method", Case File] }
+    - { level: 4,  pb: "+2", secrets: 4,  subvert: d4, forethought: 2, features: [Ability Score Improvement] }
+    - { level: 5,  pb: "+3", secrets: 5,  subvert: d4, forethought: 3, features: [Cold Read] }
+    - { level: 6,  pb: "+3", secrets: 6,  subvert: d4, forethought: 3, features: [Expertise] }
+    - { level: 7,  pb: "+3", secrets: 7,  subvert: d4, forethought: 3, features: [Paranoia] }
+    - { level: 8,  pb: "+3", secrets: 7,  subvert: d4, forethought: 3, features: [Ability Score Improvement] }
+    - { level: 9,  pb: "+4", secrets: 8,  subvert: d6, forethought: 3, features: [The Archive] }
+    - { level: 10, pb: "+4", secrets: 9,  subvert: d6, forethought: 3, features: [Unremarkable] }
+    - { level: 11, pb: "+4", secrets: 10, subvert: d6, forethought: 4, features: ["Choice Node: The Long Game"] }
+    - { level: 12, pb: "+4", secrets: 10, subvert: d6, forethought: 4, features: [Ability Score Improvement] }
+    - { level: 13, pb: "+5", secrets: 11, subvert: d6, forethought: 4, features: [Clear Sight] }
+    - { level: 14, pb: "+5", secrets: 12, subvert: d6, forethought: 4, features: [Cold Analysis] }
+    - { level: 15, pb: "+5", secrets: 13, subvert: d6, forethought: 4, features: [Fortress of Reason] }
+    - { level: 16, pb: "+5", secrets: 13, subvert: d6, forethought: 4, features: [Ability Score Improvement] }
+    - { level: 17, pb: "+6", secrets: 14, subvert: d8, forethought: 4, features: ["Choice Node: The Final Secret"] }
+    - { level: 18, pb: "+6", secrets: 15, subvert: d8, forethought: 4, features: [Nothing Escapes You] }
+    - { level: 19, pb: "+6", secrets: 15, subvert: d8, forethought: 4, features: [Epic Boon] }
+    - { level: 20, pb: "+6", secrets: 16, subvert: d8, forethought: 4, features: [The Last Secret] }
+
+# Paranoias: flavor table for the chapter (d8).
+paranoias:
+  - "You count the exits of every room, out loud if you're tired."
+  - "You never sleep without a line of salt on the windowsill, even in a hotel."
+  - "You don't let anyone stand behind you, including your friends. Especially your friends."
+  - "You check your reflection in every mirror you pass, to make sure it's still there."
+  - "You keep two journals: the real one, and the one you let people steal."
+  - "You won't say a creature's true name after dark, in case it is listening."
+  - "You test every new acquaintance: a silver coin pressed into the hand, a remark about the moon."
+  - "Some nights you're sure the files have been moved. Some nights you're right."
+
+secret_categories:
+  - id: blood
+    name: Secrets of the Blood
+    blurb: "What the old files say about vampires: their thirst, their blood and the rules they can't break. Many of these secrets also help a vampire ally."
+  - id: moon
+    name: Secrets of the Moon
+    blurb: "Werewolves: the change, the stamina and the Frenzy. Wake the beast, put it to sleep, or point it at the right throat."
+  - id: hunt
+    name: Secrets of the Hunt
+    blurb: "Working with hunters, and against them: spotting for a crossbow, driving the quarry into the trap."
+  - id: grave
+    name: Secrets of the Grave
+    blurb: "The dead who don't stay quiet: spirits, séances, possession and the old words that send them back."
+  - id: mind
+    name: Secrets of the Mind
+    blurb: "*Psychic* secrets. A few occultists are born sensitive, and the order trains them. These are the only occultist secrets that are magical; all of them require *Sensitive*."
+  - id: tradecraft
+    name: Tradecraft
+    blurb: "The general craft of the spy, the thief and the scholar, useful against anything with a pulse or without one."
+
+# ===================================================================================
+# Secrets
+# ===================================================================================
+secrets:
+  # ---------------------------------------------------------------- BLOOD (vampires)
+  - id: bestiary-of-the-blood
+    name: Bestiary of the Blood
+    category: blood
+    type: passive
+    tags: [vampire, lore]
+    text: "You recognize a vampire you can see within 30 feet for what it is, even in disguise, and you know its lineage and that lineage's drawbacks. When you Subvert a vampire's roll, roll your Subvert die twice and use either result."
+
+  - id: blood-count
+    name: Blood Count
+    category: blood
+    type: passive
+    tags: [vampire, analysis]
+    gain: 1
+    text: "You count every drop they spend. Once per round, when a vampire you can see spends blood or casts a Dominion spell, you gain 1 analysis point. A vampire monster counts when it uses an ability with limited uses or a recharge."
+
+  - id: blood-arithmetic
+    name: Blood Arithmetic
+    category: blood
+    type: passive
+    tags: [vampire, support, dominion]
+    ap: 2
+    requires: { level: 5 }
+    text: "You've studied how a Dominion draws on the blood, and you can coach a vampire ally through it. Once per round, when a vampire ally you can see casts a Dominion spell, you can spend 2 analysis points to reduce the blood it spends by 1 (never below 2). This uses no action and no Reaction."
+
+  - id: pinned-heart
+    name: Pinned Heart
+    category: blood
+    type: passive
+    tags: [vampire, stake, control]
+    ap: 2
+    ability: INT
+    requires: { level: 5 }
+    text: "You know exactly where the heart is. When you hit a vampire with a wooden stake (a Dagger that can't be thrown) or a wooden bolt, you can spend 2 analysis points. The vampire makes a Constitution saving throw. On a failure, it has the Paralyzed condition until the end of its next turn. On a success, its Speed is 0 until the end of its next turn."
+
+  - id: vintage
+    name: Vintage
+    category: blood
+    type: passive
+    tags: [vampire, support, preparation]
+    text: "When you finish a Long Rest, you can prepare one vial of blood, drawn from willing donors and kept fresh with your tinctures. A vampire can drink it as a Bonus Action to regain 2 blood. The vial spoils after 24 hours, and a vampire can benefit from only one Vintage per day."
+
+  - id: break-the-thrall
+    name: Break the Thrall
+    category: blood
+    type: bonus
+    tags: [vampire, support, mind]
+    ap: 1
+    text: "You snap your friends out of a vampire's hold with a slap, a name or a cold truth. Each creature of your choice within 30 feet that can hear you is freed from one Charmed or Frightened condition caused by a vampire, and it can't be Charmed by a vampire for 1 minute."
+
+  - id: mirror-glance
+    name: Mirror Glance
+    category: blood
+    type: bonus
+    tags: [vampire, subject, senses]
+    text: "As a Bonus Action, you glance at a creature within 30 feet in a hand mirror. You learn whether it has a reflection, and you can mark it as your Subject. If it is a vampire, then until the end of your next turn it can't hide from you or be Invisible to you, and its disguises and illusions don't fool you."
+
+  - id: garlic-censer
+    name: Garlic Censer
+    category: blood
+    type: action
+    tags: [vampire, area, debuff]
+    ap: 1
+    ability: INT
+    text: "You swing a censer of garlic, ash and myrrh. Each vampire within 10 feet of you makes a Constitution saving throw. On a failure, until the end of its next turn it has Disadvantage on attack rolls and can't regain Hit Points or blood."
+
+  - id: spilled-blood
+    name: Spilled Blood
+    category: blood
+    type: action
+    tags: [vampire, control, thirst]
+    ap: 2
+    ability: CHA
+    text: "You spill fresh blood on a spot within 5 feet: a vial, or your own palm (you take 1 Slashing damage). Each vampire of your choice within 30 feet that can smell it makes a Willpower save, with Disadvantage if it is Starving. On a failure, it must use its next turn to move to the blood by the shortest route and lap at it, taking no action or Bonus Action. If the blood comes from a creature treated with Tainted Blood, each vampire that laps it suffers the effects of Tainted Blood."
+
+  - id: tainted-blood
+    name: Tainted Blood
+    category: blood
+    type: action
+    tags: [vampire, poison, preparation]
+    ap: 1
+    text: "You treat the blood of a willing creature within 5 feet, or your own, with a bitter tincture. For 8 hours, when a vampire feeds on that creature or bites it, the vampire gains no blood or Hit Points from it, takes 2d10 Poison damage and has the Poisoned condition until the end of its next turn. This damage and condition ignore Resistance and Immunity. The damage increases by 1d10 at occultist levels 5, 11 and 17. Outside combat, you can use this secret without spending analysis points by taking 1 minute. No more than three creatures can be treated by you at a time."
+
+  - id: threshold-sign
+    name: Threshold Sign
+    category: blood
+    type: action
+    tags: [vampire, ward]
+    ap: 1
+    ability: INT
+    text: "You chalk an old sign across a doorway, window or line up to 15 feet long within 5 feet of you. For 1 hour, a vampire can't willingly cross the line unless it succeeds on a Charisma saving throw, which it can try once per turn. A Highblood can't cross it at all. Outside combat, you can draw it in 10 minutes without spending analysis points, and it lasts until dawn."
+
+  - id: blood-stutter
+    name: Blood Stutter
+    category: blood
+    type: exploit
+    tags: [vampire, blood, debuff]
+    ap: 1
+    text: "Use this on a vampire's roll. Subtract your Subvert die from the roll, and the vampire's dead heart stutters: it loses 1 blood. A vampire without blood points instead can't regain Hit Points until the end of its next turn."
+
+  # ---------------------------------------------------------------- MOON (werewolves)
+  - id: bestiary-of-the-moon
+    name: Bestiary of the Moon
+    category: moon
+    type: passive
+    tags: [werewolf, lore]
+    text: "You always know the phase of the moon. You can tell a werewolf in human form from a human after watching it for 1 minute (the ears, the eyebrows, the way it eats). When you Subvert a werewolf's roll, roll your Subvert die twice and use either result."
+
+  - id: tells-of-the-change
+    name: Tells of the Change
+    category: moon
+    type: passive
+    tags: [werewolf, analysis]
+    gain: 1
+    text: "Once per round, when a werewolf you can see Shapeshifts, enters a Frenzy or spends stamina, you gain 1 analysis point. A werewolf monster counts when it changes shape or uses an ability with limited uses or a recharge."
+
+  - id: anchor
+    name: Anchor
+    category: moon
+    type: passive
+    tags: [werewolf, support, frenzy]
+    text: "When you finish a Long Rest, choose a werewolf ally: you are its anchor until your next Long Rest. While it can see you within 30 feet, it has Advantage on Willpower saves to end a Frenzy, and when a Frenzy forces it to attack an ally, it never has to attack you."
+
+  - id: pack-signals
+    name: Pack Signals
+    category: moon
+    type: bonus
+    tags: [werewolf, support, stamina]
+    ap: 1
+    ability: CHA
+    text: "You give a werewolf ally within 60 feet a hunting signal it understands in any form. It regains stamina equal to your Charisma modifier (minimum 1) and can immediately move up to half its Speed without provoking Opportunity Attacks."
+
+  - id: silver-dust
+    name: Silver Dust
+    category: moon
+    type: bonus
+    tags: [werewolf, silver, support]
+    ap: 1
+    text: "You dust a weapon or a piece of ammunition within 5 feet of you with silver. Until the end of your next turn, it counts as silver (see Silver Bane in the Werewolf class)."
+
+  - id: wolfsbane
+    name: Wolfsbane
+    category: moon
+    type: action
+    tags: [werewolf, area, debuff]
+    ap: 1
+    ability: INT
+    text: "You blow wolfsbane powder in a 15-foot cone. Each werewolf in it makes a Constitution saving throw. On a failure, until the end of its next turn it can't Shapeshift or change shape, regains no stamina, and can't regain Hit Points."
+
+  - id: provoke-the-beast
+    name: Provoke the Beast
+    category: moon
+    type: action
+    tags: [werewolf, frenzy, control]
+    ap: 2
+    ability: CHA
+    text: "You goad a werewolf within 60 feet that can see or hear you, and you can mark it as your Subject. It makes a Willpower save; an ally can choose to fail. On a failure, it enters a Frenzy, and an ally that does so doesn't expend a Shapeshift use for it. A werewolf without the Frenzy feature instead must attack the nearest creature it can see on its next turn, friend or foe."
+
+  - id: hush-the-beast
+    name: Hush the Beast
+    category: moon
+    type: action
+    tags: [werewolf, frenzy, support]
+    ap: 1
+    ability: CHA
+    text: "You speak to the human inside the wolf. A werewolf in a Frenzy within 30 feet that can hear you leaves the Frenzy, unless it chooses to resist and succeeds on a Willpower save. Its form doesn't change. A werewolf without the Frenzy feature instead makes a Wisdom save; on a failure, its Speed is halved and it can't take Reactions until the end of its next turn."
+
+  - id: false-moon
+    name: False Moon
+    category: moon
+    type: action
+    tags: [werewolf, moon, support]
+    ap: 2
+    requires: { level: 5 }
+    text: "You unshutter a moon-lamp, a lantern of silvered glass and pale oil, and set it down within 5 feet. For 1 minute, werewolves within 30 feet of it are under a full moon (see The Full Moon in Chapter I). A werewolf without those features has Disadvantage on Wisdom saving throws instead. A creature can put out the lamp with an action."
+
+  - id: forced-return
+    name: Forced Return
+    category: moon
+    type: action
+    tags: [werewolf, control]
+    ap: 3
+    ability: CHA
+    requires: { level: 9 }
+    text: "You call a werewolf in a beast form by its human name. It must be your Subject, or you must know that name, and it must be within 60 feet and able to hear you. It makes a Willpower save. On a failure, it returns to its human form, its Frenzy ends, and it can't Shapeshift or change shape until the end of its next turn."
+
+  - id: turn-the-fangs
+    name: Turn the Fangs
+    category: moon
+    type: exploit
+    tags: [werewolf, frenzy, control]
+    ap: 1
+    ability: CHA
+    text: "Use this when a werewolf in a beast form makes an attack roll. It attacks another creature of your choice within its reach instead, using the same roll. A werewolf that isn't in a Frenzy can resist with a successful Willpower save."
+
+  - id: willbreaker
+    name: Willbreaker
+    category: moon
+    type: exploit
+    tags: [werewolf, vampire, frenzy, thirst]
+    ap: 1
+    text: "Use this when a werewolf or a vampire makes a Willpower save. You decide whether it succeeds or fails."
+
+  # ---------------------------------------------------------------- HUNT (hunters)
+  - id: field-partner
+    name: Field Partner
+    category: hunt
+    type: passive
+    tags: [hunter, analysis]
+    gain: 1
+    text: "Once per round, when an ally's Watch Shot hits your Subject, you gain 1 analysis point."
+
+  - id: trapwise
+    name: Trapwise
+    category: hunt
+    type: passive
+    tags: [hunter, trap, analysis]
+    gain: 1
+    text: "You have Advantage on checks to find and disarm traps, and you can disarm one within 5 feet as a Bonus Action. Once per round, when a creature triggers a trap you can see, you can mark it as your Subject and gain 1 analysis point."
+
+  - id: quartermaster
+    name: Quartermaster
+    category: hunt
+    type: passive
+    tags: [hunter, supplies, support]
+    text: "When you finish a Long Rest, you can share out your stores: each hunter ally gains 1 extra supply until its next Long Rest, or 2 from occultist level 11."
+
+  - id: spotter
+    name: Spotter
+    category: hunt
+    type: bonus
+    tags: [hunter, support, shot]
+    ap: 1
+    text: "You call out your Subject's position. A hunter ally within 60 feet that can hear you is On Watch until the start of its next turn; if it already is, its next Watch Shot against your Subject has Advantage."
+
+  - id: bait
+    name: Bait
+    category: hunt
+    type: bonus
+    tags: [hunter, control, subject]
+    ap: 1
+    ability: CHA
+    text: "You lure your Subject with a sound, a scent or a glimpse of you. If it is within 60 feet, it makes a Wisdom save. On a failure, it moves up to 15 feet toward a point you choose by the shortest route. This movement can provoke Opportunity Attacks and Watch Shots and trigger traps."
+
+  # ---------------------------------------------------------------- GRAVE (the dead)
+  - id: grave-sense
+    name: Grave Sense
+    category: grave
+    type: passive
+    tags: [undead, senses]
+    text: "The dead make the air go still around you. You know if an Undead is within 60 feet of you, and you know where it is if it is within 30 feet, even if it is Invisible or incorporeal. You know if a creature you can see is possessed."
+
+  - id: seance
+    name: Séance
+    category: grave
+    type: passive
+    tags: [undead, ritual, lore]
+    text: "With candles, a cloth and 10 minutes, you can hold a séance where a creature died, or over its remains, if it died within the last hundred years. Its spirit answers up to three questions with what it knew in life, and it can lie if it would have. You can hold a séance once per Long Rest."
+
+  - id: familiar-spirit
+    name: Familiar Spirit
+    category: grave
+    type: bonus
+    tags: [undead, support, debuff]
+    ap: 1
+    text: "A ghost follows you: someone you failed, or someone who chose you. Only you can see or hear it, and it can't be harmed. As a Bonus Action, you send it to a creature within 60 feet. The next D20 Test that creature makes before the start of your next turn has Advantage if it is an ally (a hand on the shoulder) or Disadvantage if it is an enemy (a cold breath on the neck). Outside combat, the ghost can scout up to 120 feet from you for 1 minute and tell you what it saw."
+
+  - id: iron-and-salt
+    name: Iron and Salt
+    category: grave
+    type: action
+    tags: [undead, ward, support]
+    ap: 1
+    text: "You pour a ring of iron filings and salt with a 10-foot radius, centered on you; it stays where you pour it for 1 hour. Creatures inside it can't be possessed and have Advantage on saving throws against the Charmed and Frightened conditions caused by Undead. Incorporeal Undead can't enter it. Outside combat, you can pour it in 10 minutes without spending analysis points."
+
+  - id: exorcists-rebuke
+    name: Exorcist's Rebuke
+    category: grave
+    type: action
+    tags: [undead, control]
+    ap: 2
+    ability: WIS
+    requires: { level: 5 }
+    text: "You speak the old words that send the dead back. Each Undead of your choice within 30 feet makes a Wisdom save. On a failure, it has the Frightened condition until the end of its next turn and must use its movement to move away from you. A spirit possessing a creature within 30 feet also makes the save; on a failure, it is driven out and can't possess that creature again for 24 hours."
+
+  # ---------------------------------------------------------------- MIND (psychic)
+  - id: sensitive
+    name: Sensitive
+    category: mind
+    type: passive
+    tags: [psychic, senses]
+    text: "You are a psychic. You have Telepathy out to 30 feet, and you sense the surface emotions of creatures you can see within 30 feet: fear, rage, hunger, calm, love. You know when a creature near you means you harm before it acts, so you can't be Surprised by a creature whose emotions you can sense. Your psychic secrets are magical."
+
+  - id: skim-the-surface
+    name: Skim the Surface
+    category: mind
+    type: bonus
+    tags: [psychic, subject, analysis]
+    gain: 1
+    requires: { secrets: [sensitive] }
+    text: "As a Bonus Action, you brush the mind of your Subject within 60 feet and learn in a few words what it intends to do on its next turn. If you Subvert one of its rolls before the end of its next turn, you gain 1 extra analysis point. Undead and creatures immune to the Charmed condition hide their intentions, but still give you the point."
+
+  - id: mind-needle
+    name: Mind Needle
+    category: mind
+    type: action
+    tags: [psychic, damage, subject]
+    ability: WIS
+    requires: { secrets: [sensitive] }
+    text: "You push a thought like a needle into a creature you can see within 60 feet, and you can mark it as your Subject. It makes an Intelligence saving throw, taking 1d10 Psychic damage on a failure. The damage increases by 1d10 at occultist levels 5, 11 and 17."
+
+  - id: precognition
+    name: Precognition
+    category: mind
+    type: exploit
+    tags: [psychic]
+    ap: 1
+    requires: { level: 5, secrets: [sensitive] }
+    text: "You saw this a moment ago. The creature rolls another d20, and you choose which of the two rolls it uses."
+
+  - id: mind-lock
+    name: Mind Lock
+    category: mind
+    type: action
+    tags: [psychic, control, subject]
+    ap: 3
+    ability: WIS
+    requires: { level: 9, secrets: [sensitive] }
+    text: "You seize your Subject's mind and hold it still. If it is within 60 feet, it makes a Wisdom saving throw. On a failure, it has the Stunned condition until the end of its next turn. On a success, it can't take Reactions until the start of its next turn."
+
+  # ---------------------------------------------------------------- TRADECRAFT (general)
+  - id: many-faces
+    name: Many Faces
+    category: tradecraft
+    type: passive
+    tags: [deception, social]
+    text: "You gain proficiency with the Disguise Kit and the Forgery Kit. After 1 minute of conversation with a Humanoid, you learn one of these things about it (DM's choice): what it fears, what it wants, or whom it is loyal to; and you have Advantage on Charisma checks against it for 1 hour."
+
+  - id: probing-strike
+    name: Probing Strike
+    category: tradecraft
+    type: passive
+    tags: [weapon, subject, analysis]
+    gain: 1
+    text: "Every blow is a question. Once per round, when you hit your Subject with a weapon attack, you gain 1 analysis point."
+
+  - id: vital-flaw
+    name: Vital Flaw
+    category: tradecraft
+    type: passive
+    tags: [weapon, damage, subject]
+    ap: 1
+    text: "Once per round, when you hit your Subject with a weapon attack, you can spend 1 analysis point to strike where it is weakest: the attack deals an extra 1d6 damage. The extra damage becomes 2d6 at occultist level 5, 3d6 at level 11 and 4d6 at level 17."
+
+  - id: calculate
+    name: Calculate
+    category: tradecraft
+    type: action
+    tags: [analysis]
+    gain: 2
+    text: "You spend your action doing nothing anyone else can see. You gain 2 analysis points, and you have Advantage on Wisdom (Insight or Perception) checks until the start of your next turn."
+
+  - id: seed-of-doubt
+    name: Seed of Doubt
+    category: tradecraft
+    type: action
+    tags: [debuff, fear, subject]
+    ap: 1
+    ability: CHA
+    text: "You tell your Subject, quietly, exactly what it is afraid of. If it is within 60 feet and can hear you, it makes a Wisdom saving throw. On a failure, it has Disadvantage on attack rolls until the end of its next turn."
+
+  - id: the-tell
+    name: The Tell
+    category: tradecraft
+    type: bonus
+    tags: [support, subject]
+    ap: 1
+    text: "You show your allies your Subject's tell: the shoulder that drops before it strikes, the gap in its guard. Until the start of your next turn, the first attack roll each ally makes against your Subject has Advantage."
+
+  - id: word-of-reason
+    name: Word of Reason
+    category: tradecraft
+    type: bonus
+    tags: [support, healing]
+    ap: 1
+    ability: CHA
+    text: "You steady an ally within 60 feet that can hear you. It gains Temporary Hit Points equal to 1d8 + your Charisma modifier, and its Frightened condition ends. The dice become 2d8 at occultist level 5, 3d8 at level 11 and 4d8 at level 17."
+
+  - id: slip-away
+    name: Slip Away
+    category: tradecraft
+    type: bonus
+    tags: [stealth, mobility]
+    text: "As a Bonus Action, you take the Disengage or the Hide action."
+
+  - id: light-fingers
+    name: Light Fingers
+    category: tradecraft
+    type: exploit
+    tags: [thief, subject]
+    ap: 1
+    ability: DEX
+    text: "Use this on the roll of a creature within 5 feet of you. Subtract your Subvert die from the roll, and you take one object the creature holds in one hand or carries without wearing it: a key, a vial, a holy symbol, a dagger. If it is holding the object, it keeps it with a successful Strength or Dexterity save (its choice)."
+
+  - id: refutation
+    name: Refutation
+    category: tradecraft
+    type: exploit
+    tags: [counter, occult]
+    ap: 3
+    ability: INT
+    requires: { level: 5 }
+    text: "Use this when the roll is part of a spell, a Dominion spell, an Art, a howl or another supernatural power. You know the trick and you break it. The creature using the power makes a Wisdom saving throw. On a failure, the power fails and has no effect on anyone, and any blood, stamina, supplies, spell slot or use spent on it is lost."
+
+  # ---------------------------------------------------------------- v1.1 additions
+  - id: break-the-gaze
+    name: Break the Gaze
+    category: blood
+    type: exploit
+    tags: [vampire, support, mind]
+    ap: 1
+    text: "Use this when a creature makes a saving throw against the Charmed or Frightened condition caused by a vampire. You step between them, snap your fingers, say the creature's real name: the save succeeds."
+
+  - id: coffin-lore
+    name: Coffin Lore
+    category: blood
+    type: passive
+    tags: [vampire, lore, preparation]
+    text: "When you use Field Notes on a vampire, you also learn where it rests by day, if it has such a place, and one habit it can't help: a route it walks, a house it feeds in, a person it visits. You have Advantage on checks to find a vampire's resting place, its hidden coffins and its boxes of grave soil."
+
+  - id: scent-mask
+    name: Scent Mask
+    category: moon
+    type: passive
+    tags: [werewolf, stealth, support]
+    text: "You carry oils that kill a scent. You and up to five allies who spend 1 minute applying them can't be tracked or identified by smell for 8 hours: a werewolf's Nose for the Night learns nothing from you, and werewolves and Beasts gain no Advantage from smell on checks to find you."
+
+  - id: deaf-to-the-howl
+    name: Deaf to the Howl
+    category: moon
+    type: passive
+    tags: [werewolf, howl, defense]
+    text: "You carry wax for the ears and you know how to breathe through the fear. When a werewolf's howl or roar forces you or an ally within 10 feet of you to make a saving throw, the save has Advantage."
+
+  - id: flush-out
+    name: Flush Out
+    category: hunt
+    type: exploit
+    tags: [hunter, control, subject]
+    ap: 1
+    ability: CHA
+    text: "Use this when your Subject makes a roll. Subtract your Subvert die from it; then it flinches and moves 5 feet in a direction you choose, unless it succeeds on a Wisdom save. This movement can provoke Opportunity Attacks and Watch Shots and trigger traps."
+
+  - id: shared-quarry
+    name: Shared Quarry
+    category: hunt
+    type: passive
+    tags: [hunter, quarry, support]
+    text: "When you Scrutinize a creature, a hunter ally within 60 feet that can hear you can mark it as its Quarry without using its Bonus Action."
+
+  - id: rigger
+    name: Rigger
+    category: hunt
+    type: passive
+    tags: [hunter, trap, thief]
+    ability: INT
+    text: "You learn the Snare and the Tripwire Bell traps (see the Hunter class) and can set one in an unoccupied space within 5 feet as an action. Your trap DC is 8 + your Proficiency Bonus + your Intelligence modifier. You can have two of your traps active at once, and each lasts 1 hour or until triggered. When your Tripwire Bell rings, a hunter ally that hears it can make a Watch Shot against the creature even if it isn't On Watch."
+
+  - id: ward-of-the-departed
+    name: Ward of the Departed
+    category: grave
+    type: exploit
+    tags: [undead, support, defense]
+    ap: 1
+    text: "Use this when an ally makes a saving throw against an effect from an Undead, against possession or against a curse. Roll your Subvert die twice and add both results to the save."
+
+  - id: bind-the-spirit
+    name: Bind the Spirit
+    category: grave
+    type: action
+    tags: [undead, control]
+    ap: 2
+    ability: WIS
+    requires: { level: 5 }
+    text: "You speak a binding over an Undead you can see within 30 feet. It makes a Wisdom saving throw. On a failure, it has the Restrained condition for 1 minute; if it is incorporeal, it also can't move through objects or become Invisible. It repeats the save at the end of each of its turns, ending the effect on a success."
+
+  - id: corpse-reading
+    name: Corpse Reading
+    category: grave
+    type: passive
+    tags: [undead, lore, investigation]
+    text: "After examining a body for 1 minute, you learn roughly when and how it died, whether a vampire fed on it or a werewolf mauled it, and whether it is going to rise again."
+
+  - id: talk-them-through
+    name: Talk Them Through
+    category: tradecraft
+    type: bonus
+    tags: [support, skill]
+    ap: 1
+    text: "As a Bonus Action, you coach an ally within 60 feet that can hear you, talking it through a lock, a lie, a grapple or a climb. The next ability check it makes before the end of its next turn adds your Subvert die, and if its d20 shows less than 10, it counts as a 10. Outside combat, you can use this secret without spending analysis points if you first spend 1 minute preparing the ally: going over the lie, sketching the lock."
+
+  - id: correspondents
+    name: Correspondents
+    category: tradecraft
+    type: passive
+    tags: [social, network]
+    text: "You belong to a web of quiet correspondents. In any town, you can spend a day to find one of them, who will give you a safe bed, one rumor about the night and forged papers good for one use. Once you've done this in a town, you can't again there until a month has passed."
+
+  - id: forgettable-face
+    name: Forgettable Face
+    category: tradecraft
+    type: passive
+    tags: [social, stealth]
+    text: "Nobody remembers your face. While at least two other Humanoids that aren't hidden are within 10 feet of you, you can take the Hide action without cover or obscurement, even while others can see you: you are one more face in the crowd. While you are hidden this way, a combat that starts around you doesn't include you. You don't roll Initiative, and you can move and speak quietly, but you can't attack, or take an action, a Bonus Action or a Reaction that affects another creature. The hiding ends if a creature finds you, if fewer than two such Humanoids are within 10 feet of you, or when you choose to step forward. If it ends during a combat, you stop being hidden, then roll Initiative at once and join the combat."
+
+  - id: psychometry
+    name: Psychometry
+    category: mind
+    type: passive
+    tags: [psychic, lore, investigation]
+    requires: { secrets: [sensitive] }
+    text: "When you hold an object for 1 minute, you see the strongest moment it witnessed in the last hundred years and feel the emotions of the last person who held it. You can learn this from an object only once."
+
+  - id: mind-link
+    name: Mind Link
+    category: mind
+    type: bonus
+    tags: [psychic, support]
+    requires: { secrets: [sensitive] }
+    text: "As a Bonus Action, you link the minds of up to five willing creatures you can see, yourself included, for 1 hour. Linked creatures can speak telepathically with each other within 1 mile, and you can Exploit the rolls of a linked creature within 1 mile even when you can't see it."
+
+# Choice nodes: each one teaches an Exploit effect, which gives the occultist its personality.
+nodes:
+  - level: 3
+    name: The Method
+    blurb: "At 3rd level, you settle into the way you work. Each Method teaches you an Exploit effect, most of them for 1 analysis point, and changes how you are around other people."
+    options:
+      - id: saboteur
+        name: Saboteur
+        text: >-
+          Things go wrong around you. You learn the *Sabotage* Exploit effect (1 AP): subtract your Subvert die from
+          the roll; if the roll then fails, choose one: the creature drops one object it is holding, has the Prone
+          condition, or has its Speed reduced to 0 until the end of the current turn. You can also use Thieves' Tools, make a Dexterity
+          (Sleight of Hand) check or take the Utilize action as a Bonus Action.
+      - id: deceiver
+        name: Deceiver
+        text: >-
+          Nobody is ever sure it was you. You learn the *Misdirection* Exploit effect (1 AP): use it when a creature
+          makes an attack roll; subtract your Subvert die, and if the attack misses, the attacker must repeat it
+          against another creature of your choice within its reach or range, other than you. You also have Advantage
+          on Charisma (Deception) checks, and Wisdom (Insight) checks to read you have Disadvantage.
+      - id: confessor
+        name: Confessor
+        text: >-
+          You find the fear and lean on it. You learn the *Dread* Exploit effect (1 AP): subtract your Subvert die
+          from the roll; if the roll then fails, the creature has the Frightened condition until the end of its next
+          turn, with you as the source of its fear. Creatures Frightened of you have Disadvantage on saving throws against
+          your secrets.
+      - id: guardian
+        name: Guardian
+        text: >-
+          You watch over the people you came with. You learn the *Intercede* Exploit effect (1 AP): use it on an
+          attack roll against an ally, or a saving throw an ally makes; subtract your Subvert die from the attack or
+          add it to the save, and if the ally still takes damage, reduce that damage by the number you rolled + your
+          Wisdom modifier. You and allies within 10 feet of you can't be Surprised.
+      - id: physician
+        name: Physician
+        text: >-
+          You learned medicine on the night's victims. You learn the *Not Yet* Exploit effect (2 AP): use it on an
+          attack roll against an ally, a saving throw an ally makes, or an ally's death saving throw (even though it
+          is made at the start of a turn). You don't change the roll. Once it is resolved and any damage is dealt,
+          the ally regains Hit Points equal to 2d8 + your occultist level: you were already moving, with salts, a
+          tourniquet and a needle of something you don't name. You also carry *the Black Bag*: outside combat, you
+          can spend 1 minute treating a creature within 5 feet of you. It regains Hit Points equal to 2d8 + your
+          occultist level, or it loses the Poisoned condition or one nonmagical disease. You can use the Black Bag
+          twice, and three times from 11th level; you regain all uses when you finish a Short or Long Rest.
+      - id: opportunist
+        name: Opportunist
+        text: >-
+          You wait for the opening, and you take it. You learn the *Opening* Exploit effect (1 AP): use it when your
+          Subject makes a roll; subtract your Subvert die from it, then make one weapon attack against your Subject if
+          it is within your weapon's reach or range. Don't add your ability modifier to the damage of this attack,
+          unless it is negative. Being within 5 feet of an enemy doesn't give you Disadvantage on the Opening attack,
+          and if you are hidden, making it doesn't reveal you.
+
+  - level: 11
+    name: The Long Game
+    blurb: "At 11th level, you play several moves ahead. Choose one Exploit effect; each costs 2 analysis points."
+    options:
+      - id: contingency
+        name: Contingency
+        text: "You planned for this. You learn the *Contingency* Exploit effect (2 AP): the creature rolls another d20 and you choose which of the two rolls it uses; then add your Subvert die to the roll or subtract it."
+      - id: turncoat
+        name: Turncoat
+        text: "You make them hurt each other. You learn the *Turncoat* Exploit effect (2 AP): use it on an attack roll; the attacker attacks another creature of your choice within its reach or range instead, using the same roll. If the attacker isn't your Subject, it can resist with a successful Wisdom save against your secret DC (Charisma)."
+      - id: lifeline
+        name: Lifeline
+        text: "You pull them out at the last moment. You learn the *Lifeline* Exploit effect (2 AP): unlike other Exploit effects, you use it after the result is known, when an attack roll hits an ally or an ally fails a saving throw. The ally takes only half the damage, and it can immediately move up to half its Speed without provoking Opportunity Attacks. If the damage would still reduce it to 0 Hit Points, it drops to 1 Hit Point instead."
+
+  - level: 17
+    name: The Final Secret
+    blurb: "At 17th level, you know the one thing the night has hidden best. Choose one Exploit effect; each costs 3 analysis points."
+    options:
+      - id: checkmate
+        name: Checkmate
+        text: "Every move was leading here. You learn the *Checkmate* Exploit effect (3 AP): use it when your Subject makes a roll; the roll fails, and until the end of its next turn your Subject has Disadvantage on D20 Tests and can't take Reactions."
+      - id: revelation
+        name: Revelation
+        text: "You show an ally the truth at the perfect moment. You learn the *Revelation* Exploit effect (3 AP): use it when an ally makes a roll; its d20 counts as a 20. On an attack roll, that is a Critical Hit."
+      - id: turn-the-tables
+        name: Turn the Tables
+        text: "You saw how the trick works, and you take it. You learn the *Turn the Tables* Exploit effect (3 AP): use it when the roll is part of a spell, Dominion spell, Art, howl or other supernatural power; you choose new targets or a new point of origin for the whole power, within its range. The creature using it can be a target. If it isn't your Subject, it can resist with a successful Wisdom save against your secret DC (Intelligence)."

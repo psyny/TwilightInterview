@@ -1,0 +1,573 @@
+# Werewolf class rules data (v2). Read by the player's book and, later, the character builder app.
+# Text fields are Typst markup: *bold*, _italic_. Avoid the characters # $ @ < > and backslashes.
+#
+# Picks (genes) schema:
+#   type: passive | action | bonus | reaction   (how the gene is used; the book groups by this)
+#   tags: free-form keywords (form, bite, claw, howl, stamina, ...)
+#   cost: gene points per rank
+#   requires: { level, genes: [ids], any_genes: [ids] }
+#   ranks: list of rank texts, rank I first; a rank may set `level` (minimum werewolf level)
+
+id: werewolf
+name: Werewolf
+hit_die: d12
+primary: Strength or Dexterity, and Constitution
+saves: [STR, CON]
+skills:
+  choose: 2
+  from: [Animal Handling, Athletics, Intimidation, Nature, Perception, Stealth, Survival]
+armor: [None (Feral Defense). Shields in human form.]
+weapons: [Simple weapons]
+equipment: { a: "Spear, 2 Handaxes, Explorer's Pack, a spare set of clothes (for after the change), 15 GP", b_gold: 75 }
+races: [human]
+
+progression:
+  columns:
+    - { key: level, label: Level }
+    - { key: pb, label: Prof. }
+    - { key: features, label: Features }
+    - { key: genes, label: Gene Pts. }
+    - { key: shifts, label: Shifts }
+    - { key: recovery, label: Stamina Rec. }
+    - { key: frenzy, label: Frenzy Dmg. }
+    - { key: fangs, label: Strong / Weak }
+    - { key: calm_dc, label: Calm DC }
+  rows:
+    - { level: 1,  pb: "+2", genes: 2,  shifts: 2, recovery: 1, frenzy: 1d4, fangs: "d8 / d6",   calm_dc: 15, features: [Beast Form, Natural Weapons, Feral Defense, Stamina, Frenzy, Feral Mend, Retaliate, Silver Bane, Genes] }
+    - { level: 2,  pb: "+2", genes: 3,  shifts: 2, recovery: 1, frenzy: 1d4, fangs: "d8 / d6",   calm_dc: 15, features: [Nose for the Night] }
+    - { level: 3,  pb: "+2", genes: 4,  shifts: 2, recovery: 1, frenzy: 1d4, fangs: "d8 / d6",   calm_dc: 15, features: ["Choice Node: Heart of the Beast"] }
+    - { level: 4,  pb: "+2", genes: 5,  shifts: 2, recovery: 1, frenzy: 1d4, fangs: "d8 / d6",   calm_dc: 15, features: [Ability Score Improvement] }
+    - { level: 5,  pb: "+3", genes: 6,  shifts: 2, recovery: 2, frenzy: 1d4, fangs: "d10 / d8",  calm_dc: 14, features: [Extra Attack, Fast Movement] }
+    - { level: 6,  pb: "+3", genes: 7,  shifts: 3, recovery: 2, frenzy: 1d4, fangs: "d10 / d8",  calm_dc: 14, features: [Moonblood] }
+    - { level: 7,  pb: "+3", genes: 8,  shifts: 3, recovery: 2, frenzy: 1d4, fangs: "d10 / d8",  calm_dc: 14, features: [Feral Instinct] }
+    - { level: 8,  pb: "+3", genes: 9,  shifts: 3, recovery: 2, frenzy: 1d4, fangs: "d10 / d8",  calm_dc: 14, features: [Ability Score Improvement] }
+    - { level: 9,  pb: "+4", genes: 10, shifts: 3, recovery: 2, frenzy: 1d6, fangs: "d10 / d8",  calm_dc: 13, features: [Hardened Hide] }
+    - { level: 10, pb: "+4", genes: 11, shifts: 3, recovery: 2, frenzy: 1d6, fangs: "d10 / d8",  calm_dc: 13, features: ["—"] }
+    - { level: 11, pb: "+4", genes: 12, shifts: 4, recovery: 3, frenzy: 1d6, fangs: "d12 / d10", calm_dc: 13, features: ["Choice Node: The Old Blood", Relentless Beast] }
+    - { level: 12, pb: "+4", genes: 13, shifts: 4, recovery: 3, frenzy: 1d6, fangs: "d12 / d10", calm_dc: 13, features: [Ability Score Improvement] }
+    - { level: 13, pb: "+5", genes: 14, shifts: 4, recovery: 3, frenzy: 1d6, fangs: "d12 / d10", calm_dc: 12, features: [Greater Mend] }
+    - { level: 14, pb: "+5", genes: 15, shifts: 4, recovery: 3, frenzy: 1d6, fangs: "d12 / d10", calm_dc: 12, features: [Eye of the Storm] }
+    - { level: 15, pb: "+5", genes: 16, shifts: 4, recovery: 3, frenzy: 1d6, fangs: "d12 / d10", calm_dc: 12, features: [Tireless Beast] }
+    - { level: 16, pb: "+5", genes: 17, shifts: 4, recovery: 3, frenzy: 1d8, fangs: "d12 / d10", calm_dc: 12, features: [Ability Score Improvement] }
+    - { level: 17, pb: "+6", genes: 18, shifts: 5, recovery: 4, frenzy: 1d8, fangs: "2d8 / d12", calm_dc: 11, features: ["Choice Node: Legend of the Wild"] }
+    - { level: 18, pb: "+6", genes: 19, shifts: 5, recovery: 4, frenzy: 1d8, fangs: "2d8 / d12", calm_dc: 11, features: [Indomitable Might] }
+    - { level: 19, pb: "+6", genes: 20, shifts: 5, recovery: 4, frenzy: 1d8, fangs: "2d8 / d12", calm_dc: 11, features: [Epic Boon] }
+    - { level: 20, pb: "+6", genes: 21, shifts: 5, recovery: 4, frenzy: 1d8, fangs: "2d8 / d12", calm_dc: 11, features: [Apex Predator] }
+
+genes:
+  # ---------- Passive ----------
+  - id: wolf-form
+    name: Wolf Form
+    type: passive
+    tags: [form]
+    cost: 3
+    ranks:
+      - text: >-
+          You can shapeshift into a great wolf, as big as a pony but *Medium* for game purposes. In Wolf Form your
+          Speed is *40 feet*, your *Bite* is your strong natural weapon and your *Claw* is your weak one, and
+          you have Advantage on Wisdom (Perception) and Wisdom (Survival) checks that rely on smell or hearing. You
+          can't wield weapons, use a shield, speak, cast spells or perform tasks that require hands.
+
+  - id: werewolf-form
+    name: Werewolf Form
+    type: passive
+    tags: [form]
+    cost: 3
+    ranks:
+      - text: >-
+          You can shapeshift into a towering wolf-beast that walks on two legs. In Werewolf Form you are *Medium*,
+          your Speed is *30 feet* and you have a *Climb Speed of 30 feet*. Your *Claw* is your strong natural
+          weapon and your *Bite* is your weak one. You can grip, grapple and handle objects, but you can't wield
+          weapons or use a shield, and your speech is reduced to growled words.
+
+  - id: long-stride
+    name: Long Stride
+    type: passive
+    tags: [mobility]
+    cost: 1
+    ranks:
+      - text: "Your Speed in a beast form increases by 10 feet."
+      - { level: 5, text: "Your Speed in a beast form increases by a further 10 feet." }
+      - { level: 9, text: "Your Speed in a beast form increases by a further 10 feet, and Difficult Terrain doesn't cost you extra movement while you're in a beast form." }
+
+  - id: pounce
+    name: Pounce
+    type: passive
+    tags: [mobility, control]
+    cost: 2
+    ranks:
+      - text: >-
+          Once per turn, if you move at least 20 feet straight toward a creature and then hit it with a natural weapon on the same
+          turn, it must succeed on a Strength saving throw (DC 8 + your Proficiency Bonus + your Strength modifier)
+          or have the *Prone* condition.
+
+  - id: wall-crawler
+    name: Wall Crawler
+    type: passive
+    tags: [mobility, claw]
+    cost: 2
+    requires: { genes: [werewolf-form] }
+    ranks:
+      - text: >-
+          In Werewolf Form you can climb difficult surfaces, including upside down along ceilings, without making
+          an ability check, and you can make Claw attacks while clinging. When you drop onto a creature from at least
+          10 feet above it, your first Claw hit that turn deals an extra weak die of damage.
+
+  - id: bloodhound
+    name: Bloodhound
+    type: passive
+    tags: [senses, tracking, bite]
+    cost: 1
+    ranks:
+      - text: >-
+          You have Advantage on Wisdom (Survival) checks to track a creature by scent. Once you have hit a creature
+          with your Bite, you know the direction to it while it is within 1 mile of you, for the next 24 hours.
+
+  - id: scent-sight
+    name: Scent Sight
+    type: passive
+    tags: [senses]
+    cost: 2
+    ranks:
+      - text: "In a beast form you have *Blindsight* out to 10 feet."
+      - { level: 9, text: "Your Blindsight in a beast form extends to 30 feet." }
+
+  - id: favored-prey
+    name: Favored Prey
+    type: passive
+    tags: [tracking, damage]
+    cost: 2
+    ranks:
+      - text: >-
+          Choose a creature type: Undead, Humanoid, Beast or Monstrosity. Once per turn when you hit a creature of
+          that type with a natural weapon, it takes an extra 1d4 damage, and you have Advantage on checks to track it.
+      - { level: 5, text: "The extra damage becomes 1d8." }
+      - { level: 11, text: "The extra damage becomes 2d6, and you can choose a second creature type." }
+
+  - id: rending-claws
+    name: Rending Claws
+    type: passive
+    tags: [claw, damage]
+    cost: 2
+    ranks:
+      - text: "When you hit the same creature with two Claw attacks on the same turn, it takes an extra 1d6 Slashing damage."
+      - { level: 9, text: "The extra damage becomes 2d6, and the creature can't regain Hit Points until the start of your next turn." }
+
+  - id: locking-jaws
+    name: Locking Jaws
+    type: passive
+    tags: [bite, grapple, stamina]
+    cost: 2
+    ranks:
+      - text: >-
+          When you hit a Large or smaller creature with your Bite, you can spend 1 stamina to give it the *Grappled*
+          condition (escape DC 8 + your Proficiency Bonus + your Strength modifier). While it's Grappled by your jaws,
+          you have Advantage on Bite attacks against it, but you can't Bite another creature.
+
+  - id: crippling-bite
+    name: Crippling Bite
+    type: passive
+    tags: [bite, control, stamina]
+    cost: 3
+    requires: { level: 5 }
+    ranks:
+      - text: >-
+          Once per turn, when you hit a creature with your Bite, you can spend 3 stamina to make it attempt a Constitution saving throw
+          (DC 8 + your Proficiency Bonus + your Constitution modifier). On a failure it has the *Stunned* condition
+          until the start of your next turn. On a success its Speed is halved until the start of your next turn.
+
+  - id: feral-maneuvers
+    name: Feral Maneuvers
+    type: passive
+    tags: [maneuver, stamina]
+    cost: 2
+    ranks:
+      - text: >-
+          You learn two maneuvers from the Feral Maneuvers list. Using a maneuver costs 2 stamina, and you can use
+          only one per attack. The *maneuver die* is your weak natural weapon die. The save DC is 8 + your
+          Proficiency Bonus + your Strength or Dexterity modifier (your choice).
+      - { level: 5, text: "You learn two more maneuvers." }
+      - { level: 11, text: "You learn two more maneuvers, and maneuvers cost you 1 stamina." }
+
+  - id: mauler
+    name: Mauler
+    type: passive
+    tags: [grapple, claw, bite]
+    cost: 2
+    ranks:
+      - text: >-
+          When you hit with a natural weapon, you can give the target the Grappled condition instead of dealing
+          damage (escape DC 8 + your Proficiency Bonus + your Strength modifier).
+      - { level: 9, text: "You can grapple creatures up to Huge size, and you move at full speed while dragging a creature you have Grappled." }
+
+  - id: rapid-regeneration
+    name: Rapid Regeneration
+    type: passive
+    tags: [healing]
+    cost: 2
+    ranks:
+      - text: >-
+          At the start of each of your turns in combat, while you're in a beast form and have at least 1 Hit Point, you regain
+          Hit Points equal to your Proficiency Bonus. This doesn't work if you've taken damage from silver since the
+          end of your last turn.
+      - { level: 5, text: "You regain twice your Proficiency Bonus." }
+      - { level: 11, text: "You regain three times your Proficiency Bonus." }
+
+  - id: pain-feeds-the-beast
+    name: Pain Feeds the Beast
+    type: passive
+    tags: [stamina]
+    cost: 1
+    ranks:
+      - text: "Once per turn, when you take damage, you regain 1 stamina."
+      - { level: 7, text: "You regain 2 stamina instead." }
+
+  - id: deep-lungs
+    name: Deep Lungs
+    type: passive
+    tags: [stamina]
+    cost: 1
+    ranks:
+      - text: "Your stamina maximum increases by 3."
+      - { level: 5, text: "Your stamina maximum increases by a further 3." }
+      - { level: 11, text: "Your stamina maximum increases by a further 3." }
+
+  - id: thick-hide
+    name: Thick Hide
+    type: passive
+    tags: [defense]
+    cost: 2
+    ranks:
+      - text: "While you're in a beast form, you gain a +1 bonus to Armor Class."
+      - { level: 9, text: "The bonus becomes +2." }
+
+  - id: lick-wounds
+    name: Lick Wounds
+    type: passive
+    tags: [healing]
+    cost: 1
+    ranks:
+      - text: "When you use Feral Mend, you regain an extra weak die of Hit Points."
+      - { level: 7, text: "You regain two extra weak dice instead." }
+
+  - id: danger-sense
+    name: Danger Sense
+    type: passive
+    tags: [defense, instinct]
+    cost: 1
+    ranks:
+      - text: "You have Advantage on Dexterity saving throws, unless you have the Incapacitated condition."
+
+  - id: iron-will
+    name: Iron Will
+    type: passive
+    tags: [frenzy, instinct]
+    cost: 3
+    ranks:
+      - text: "You have Advantage on Willpower saves to resist entering a Frenzy. (It doesn't help you end one.)"
+
+  - id: two-legged-fighter
+    name: Two-Legged Fighter
+    type: passive
+    tags: [human, weapon]
+    cost: 1
+    ranks:
+      - text: >-
+          You gain proficiency with Martial weapons and with Light and Medium armor. You can wear armor only in
+          human form. In Werewolf Form you can wield weapons, but you still can't wear armor or use a shield.
+
+  - id: silver-tolerance
+    name: Silver Tolerance
+    type: passive
+    tags: [defense]
+    cost: 2
+    ranks:
+      - text: "Silver Bane only affects you when a single hit of silver deals you 10 or more damage."
+
+  # ---------- Actions ----------
+  - id: dreadful-howl
+    name: Dreadful Howl
+    type: action
+    tags: [howl, control, stamina]
+    cost: 2
+    ranks:
+      - text: >-
+          As an action, you can spend 3 stamina to howl. Each creature of your choice within 30 feet that can hear you
+          must succeed on a Wisdom saving throw (DC 8 + your Proficiency Bonus + your Charisma modifier) or have the
+          *Frightened* condition until the end of your next turn.
+      - { level: 9, text: "The howl reaches 60 feet, and creatures that fail also take your weak die in Psychic damage." }
+
+  - id: moon-song
+    name: Moon Song
+    type: action
+    tags: [howl, support, stamina]
+    cost: 3
+    requires: { level: 9, any_genes: [rallying-howl, dreadful-howl] }
+    ranks:
+      - text: >-
+          As an action, you can spend 4 stamina to sing to the moon. Each ally within 30 feet of you that can hear
+          you has Advantage on its next attack roll before the end of its next turn, and adds your Proficiency Bonus
+          to that attack's damage.
+
+  - id: hurl
+    name: Hurl
+    type: action
+    tags: [grapple, control]
+    cost: 2
+    requires: { level: 3 }
+    ranks:
+      - text: >-
+          As an action, you can hurl a creature you have Grappled up to 15 feet; the grapple ends. It takes
+          Bludgeoning damage equal to a roll of your weak die + your Strength modifier and has the Prone condition.
+      - { level: 9, text: "You can hurl it at another creature within 15 feet of you. Both take the damage, and the second must succeed on a Dexterity saving throw (DC 8 + your Proficiency Bonus + your Strength modifier) or also have the Prone condition." }
+
+  - id: whirlwind-of-teeth
+    name: Whirlwind of Teeth
+    type: action
+    tags: [claw, damage, stamina]
+    cost: 3
+    requires: { level: 9 }
+    ranks:
+      - text: "As an action, you can spend 3 stamina to make one Claw attack against every creature of your choice within your reach."
+
+  # ---------- Bonus Actions ----------
+  - id: rallying-howl
+    name: Rallying Howl
+    type: bonus
+    tags: [howl, support, stamina]
+    cost: 2
+    ranks:
+      - text: >-
+          As a Bonus Action, you can spend 2 stamina to howl. Choose a number of allies up to your Charisma modifier
+          (minimum 1) within 30 feet of you that can hear you. Each gains Temporary Hit Points equal to a roll of
+          your weak die + your Charisma modifier.
+      - { level: 7, text: "The Temporary Hit Points become two rolls of your weak die + your Charisma modifier." }
+      - { level: 13, text: "The Temporary Hit Points become three rolls of your weak die + your Charisma modifier, and the howl ends the Frightened condition on those allies." }
+
+  - id: feral-flurry
+    name: Feral Flurry
+    type: bonus
+    tags: [claw, bite, stamina]
+    cost: 3
+    requires: { level: 5 }
+    ranks:
+      - text: "When you take the Attack action in a beast form, you can spend 2 stamina to make one attack with your weak natural weapon as a Bonus Action. This attack deals no Frenzy damage, to the target or to allies near you."
+
+  - id: savage-pounce
+    name: Savage Pounce
+    type: bonus
+    tags: [bite, mobility]
+    cost: 1
+    requires: { genes: [pounce] }
+    ranks:
+      - text: "When a creature falls Prone from your Pounce, you can make one Bite attack against it as a Bonus Action."
+
+  - id: silent-paws
+    name: Silent Paws
+    type: bonus
+    tags: [stealth]
+    cost: 1
+    ranks:
+      - text: >-
+          While you're in a beast form in Dim Light or Darkness, you have Advantage on Dexterity (Stealth) checks and
+          you can take the *Hide* action as a Bonus Action.
+
+  - id: partial-shift
+    name: Partial Shift
+    type: bonus
+    tags: [human, form]
+    cost: 2
+    requires: { level: 5 }
+    ranks:
+      - text: >-
+          As a Bonus Action in human form, you can grow fangs and claws without expending a use of Shapeshift.
+          You then have the Claw and the Bite, both using your weak die, and you look plainly inhuman until you end
+          this as a Bonus Action.
+
+  - id: ride-the-beast
+    name: Ride the Beast
+    type: bonus
+    tags: [frenzy, instinct]
+    cost: 2
+    ranks:
+      - text: "While in a Frenzy, you can take a Bonus Action to make a Willpower save against your Calm DC. On a success, the Frenzy ends."
+
+  # ---------- Reactions ----------
+  - id: deflecting-swipe
+    name: Deflecting Swipe
+    type: reaction
+    tags: [defense, claw, stamina]
+    cost: 2
+    ranks:
+      - text: >-
+          When you're hit by a ranged attack roll, you can take a Reaction and spend 1 stamina to swat it aside,
+          reducing the damage by a roll of your weak die + your Dexterity modifier + your werewolf level.
+
+  - id: hunting-cry
+    name: Hunting Cry
+    type: reaction
+    tags: [howl, support, stamina]
+    cost: 2
+    requires: { any_genes: [rallying-howl, dreadful-howl] }
+    ranks:
+      - text: >-
+          When an ally within 30 feet that can hear you makes an attack roll, you can take a Reaction and spend
+          1 stamina to add your Charisma modifier to the roll. You can do this after seeing the d20 but before
+          knowing whether the attack hits.
+
+  - id: sixth-sense
+    name: Sixth Sense
+    type: reaction
+    tags: [defense, instinct, stamina]
+    cost: 2
+    ranks:
+      - text: "When you're hit by an attack, you can take a Reaction and spend 1 stamina to add your Wisdom modifier to your AC against that attack, possibly making it miss."
+
+  - id: predators-patience
+    name: Predator's Patience
+    type: reaction
+    tags: [control, instinct, stamina]
+    cost: 1
+    ranks:
+      - text: >-
+          When a creature you can see enters your reach, you can take a Reaction and spend 1 stamina to make one
+          natural weapon attack against it. If you hit, its Speed becomes 0 until the end of its turn.
+
+  - id: pack-mind
+    name: Pack Mind
+    type: passive
+    tags: [pack, senses, support]
+    cost: 1
+    ranks:
+      - text: "While you're in a beast form, you can speak telepathically with any other werewolf in a beast form within 1 mile of you, and with any ally within 1 mile who also has this gene, whatever its form."
+      - { level: 7, text: "While you're in a beast form, allies within 30 feet of you that you can speak with this way can't be Surprised unless you are, and they have Advantage on Initiative rolls whenever you do." }
+
+  # ---------- Thunder ----------
+  - id: thunderclap
+    name: Thunderclap
+    type: action
+    tags: [thunder, damage, control, stamina]
+    cost: 2
+    ranks:
+      - text: >-
+          As an action, you can spend 3 stamina to slam the ground or roar. Each creature of your choice within 10 feet
+          of you makes a Constitution saving throw (DC 8 + your Proficiency Bonus + your Strength or Charisma modifier).
+          On a failure it takes Thunder damage equal to two rolls of your weak die and is pushed 10 feet away from
+          you; on a success it takes half as much damage and isn't pushed.
+      - { level: 9, text: "The damage becomes four rolls of your weak die, and the area reaches 15 feet from you." }
+
+  - id: rolling-thunder
+    name: Rolling Thunder
+    type: passive
+    tags: [thunder, howl]
+    cost: 2
+    requires: { nodes: [storm-voice] }
+    ranks:
+      - text: "Your Thunder Howl becomes a 30-foot cone, and creatures that fail the save also have the Deafened condition until the end of your next turn."
+      - { level: 11, text: "Once per turn, you can make a Thunder Howl without spending stamina." }
+
+  - id: thunder-in-the-blood
+    name: Thunder in the Blood
+    type: passive
+    tags: [thunder, frenzy, damage]
+    cost: 2
+    ranks:
+      - text: "Your Frenzy damage is Thunder damage, and while you're in a Frenzy you have Resistance to Thunder damage."
+
+  - id: drown-them-out
+    name: Drown Them Out
+    type: reaction
+    tags: [thunder, howl, control, stamina]
+    cost: 3
+    requires: { level: 9 }
+    ranks:
+      - text: >-
+          When a creature you can see within 30 feet of you casts a spell, you can take a Reaction and
+          spend 3 stamina to roar over it. The caster must succeed on a Constitution saving throw (DC 8 + your
+          Proficiency Bonus + your Charisma modifier) or the spell fails and is wasted.
+
+maneuvers:
+  - { name: Hamstring,     text: "When you hit, add the maneuver die to the damage, and the target's Speed is reduced by 15 feet until the end of its next turn." }
+  - { name: Trip,          text: "When you hit a Large or smaller creature, add the maneuver die to the damage. It must succeed on a Strength saving throw or have the Prone condition." }
+  - { name: Drive Back,    text: "When you hit, add the maneuver die to the damage and push the target up to 15 feet straight away from you." }
+  - { name: Feint,         text: "As a Bonus Action, choose a creature within 5 feet of you. You have Advantage on your next attack roll against it this turn; if it hits, add the maneuver die to the damage." }
+  - { name: Snapping Riposte, text: "When a creature misses you with a melee attack, you can take a Reaction to make one natural weapon attack against it, adding the maneuver die to the damage." }
+  - { name: Menace,        text: "When you hit, add the maneuver die to the damage. The target must succeed on a Wisdom saving throw or have the Frightened condition until the end of your next turn, with you as the source of its fear." }
+  - { name: Guard the Pack, text: "When a creature within 5 feet of you hits an ally, you can take a Reaction to reduce the damage by the maneuver die + your Constitution modifier." }
+  - { name: Distracting Snarl, text: "When you hit, add the maneuver die to the damage. The next attack roll an ally makes against the target before the start of your next turn has Advantage." }
+
+# Choice nodes define the main way the character plays; genes customize it.
+nodes:
+  - level: 3
+    name: Heart of the Beast
+    blurb: "At 3rd level, your blood decides what kind of wolf you are. This choice shapes how you fight for the rest of your career."
+    options:
+      - id: alpha
+        name: Alpha
+        text: >-
+          You lead the pack. Allies within 10 feet of you gain a +1 bonus to Armor Class, and your Howl genes cost 1
+          less stamina (minimum 1). When you roll Initiative, one ally you can see gains Temporary Hit Points equal to
+          your weak die + your Charisma modifier.
+      - id: berserker
+        name: Berserker
+        text: >-
+          You embrace the beast. Your Frenzy damage gains an extra 1d6, and each time you reduce a creature to
+          0 Hit Points while in a Frenzy, you regain 3 stamina. You can choose to fail any Willpower save.
+      - id: stalker
+        name: Stalker
+        text: >-
+          You strike from the dark. Once per turn, when you hit a creature with a natural weapon and you had Advantage
+          on the roll, or another enemy of the target is within 5 feet of it, you can spend 1 stamina to deal an extra
+          2d6 damage. The extra damage increases to 3d6 at 9th level and 4d6 at 15th. While
+          no ally is within 10 feet of you, you have Advantage on Dexterity (Stealth) checks.
+      - id: storm-voice
+        name: Storm-Voice
+        text: >-
+          Your howl is thunder. When you take the Attack action, you can replace one attack with a *Thunder Howl* by
+          spending 1 stamina: each creature of your choice in a 15-foot cone makes a Constitution saving throw (DC 8 +
+          your Proficiency Bonus + your Charisma modifier). On a failure it takes Thunder damage equal to two rolls of
+          your weak die + your Charisma modifier and is pushed 10 feet away from you; on a success it takes half damage
+          and isn't pushed. You have Resistance to Thunder damage.
+      - id: juggernaut
+        name: Juggernaut
+        text: >-
+          You break things. When you hit a Large or smaller creature with a natural weapon, you can push it 5 feet
+          away from you (no save). Creatures have Disadvantage on saving throws against your Grapples and Shoves,
+          and when you Grapple or Shove a creature as part of the Attack action, it also takes damage equal to a
+          roll of your weak die.
+
+  - level: 11
+    name: The Old Blood
+    blurb: "At 11th level, the old blood wakes. Choose one."
+    options:
+      - id: undying-beast
+        name: Undying Beast
+        text: >-
+          When you would make a Relentless Beast save, you can instead spend 5 stamina to succeed automatically.
+          The DC of Relentless Beast no longer increases.
+      - id: moon-touched
+        name: Moon-Touched
+        text: >-
+          You always count as being under a full moon for Shapeshifting and for stamina recovery, but not for
+          the Disadvantage on Willpower saves to resist a Frenzy.
+      - id: primal-terror
+        name: Primal Terror
+        text: >-
+          While you're in a beast form, each enemy that starts its turn within 10 feet of you must succeed on a
+          Wisdom saving throw (DC 8 + your Proficiency Bonus + your Charisma modifier) or have the Frightened
+          condition until the start of its next turn. A creature that succeeds is immune to this effect for
+          24 hours.
+
+  - level: 17
+    name: Legend of the Wild
+    blurb: "At 17th level, the stories they tell about you become true. Choose one."
+    options:
+      - id: devourer
+        name: Devourer
+        text: "When you reduce a creature to 0 Hit Points with your Bite, you regain Hit Points equal to your werewolf level and regain 5 stamina."
+      - id: pack-lord
+        name: Pack Lord
+        text: "The ranges of your Howl genes increase to 60 feet. Once per turn, you can use a Howl gene without spending stamina."
+      - id: unbound
+        name: Unbound
+        text: "While in a Frenzy, you have Immunity to the Charmed, Frightened and Stunned conditions, and your Speed increases by 10 feet."

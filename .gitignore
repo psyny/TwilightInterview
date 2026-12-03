@@ -1,0 +1,18 @@
+# Reference material: copyrighted, never committed
+references/pdfs/
+references/extracted/
+
+# Generated output
+output/
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# OS / editor
+Thumbs.db
+.DS_Store
+
+# Intermediate build files (art map, page previews)
+build/

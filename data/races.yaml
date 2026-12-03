@@ -1,0 +1,98 @@
+# Races (v1). No race grants ability score increases. Text fields are Typst markup.
+
+shared:
+  vampiric-nature:
+    name: Vampiric Nature
+    text: >-
+      Every vampire lineage has these traits. *Creature Type:* Undead. *Size:* Medium, or Small if you were turned as a child. *Speed:* 30 feet.
+      *Darkvision:* 60 feet. *Deathless Body:* you don't need to eat, drink or breathe, and you don't age.
+      Food and drink taste of ash. *Natural Weapons:* you have the Claw and Bite natural weapons described in
+      the Vampire class.
+
+races:
+  - id: human
+    name: Human
+    tagline: "The ones the night is hungry for."
+    classes: [werewolf, hunter, occultist]
+    type: Humanoid
+    size: Medium or Small
+    speed: 30
+    traits:
+      - { kind: advantage, name: Resourceful, text: "You gain Heroic Inspiration whenever you finish a Long Rest." }
+      - { kind: advantage, name: Skillful, text: "You gain proficiency in one skill of your choice." }
+      - { kind: advantage, name: Versatile, text: "You gain an Origin feat of your choice." }
+
+  - id: glimmerborn
+    name: Glimmerborn
+    tagline: "Cold as marble, bright as frost in the sun."
+    inspiration: "Vampires who shine in sunlight instead of burning."
+    classes: [vampire]
+    type: Undead
+    shared: vampiric-nature
+    traits:
+      - { kind: advantage, name: Marble Skin, text: "When you take Bludgeoning, Piercing or Slashing damage, reduce it by your Proficiency Bonus." }
+      - { kind: advantage, name: Sleepless, text: "You never sleep. You finish a Long Rest after 4 hours of light activity, fully aware of your surroundings." }
+      - { kind: advantage, name: Inhuman Strength, text: "You count as one size larger when determining your carrying capacity and the weight you can push, drag or lift, and you have Advantage on Strength (Athletics) checks." }
+      - { kind: drawback, name: Sun-Glitter, text: "While you are in direct sunlight, your skin glitters like crushed diamond: you can't take the Hide action, and any creature that sees you knows you aren't human." }
+      - { kind: drawback, name: Fire-Brittle, text: "You have Vulnerability to Fire damage, and Marble Skin doesn't reduce it." }
+      - { kind: drawback, name: Telltale Scent, text: "You smell sweet and cold to creatures with keen smell. Werewolves and Beasts have Advantage on checks to find or track you." }
+
+  - id: ashen
+    name: Ashen
+    tagline: "Beautiful, eternal, and one sunrise from cinders."
+    inspiration: "Vampires who burn to ash in sunlight."
+    classes: [vampire]
+    type: Undead
+    shared: vampiric-nature
+    traits:
+      - { kind: advantage, name: Night-Eyed, text: "Your Darkvision extends to 120 feet, and you can see colors in Darkness." }
+      - { kind: advantage, name: Mind's Whisper, text: "You have Telepathy out to 30 feet." }
+      - { kind: advantage, name: Fluid Grace, text: "Your Speed is 35 feet, you gain proficiency in the Acrobatics skill, and you take half damage from falling." }
+      - { kind: advantage, name: Quickened Blood, text: "When you spend blood to regain Hit Points, each point heals an extra amount equal to your Proficiency Bonus." }
+      - { kind: drawback, name: Sunburn, text: "At the start of each of your turns in direct sunlight, you take 1d6 Radiant damage for each point of your Proficiency Bonus, and you have Disadvantage on attack rolls and ability checks. If sunlight reduces you to 0 Hit Points, you are destroyed." }
+      - { kind: drawback, name: Daysleep, text: "You can finish a Long Rest only during daylight hours. While you rest by day, you have the Unconscious condition and wake only if you take damage." }
+
+  - id: gravekin
+    name: Gravekin
+    tagline: "The thing in the cellar that was once a man."
+    inspiration: "Monstrous, corpse-like vampires of old folklore."
+    classes: [vampire]
+    type: Undead
+    shared: vampiric-nature
+    traits:
+      - { kind: advantage, name: Corpse Flesh, text: "You have Resistance to Necrotic and Poison damage, and Immunity to the Poisoned condition." }
+      - { kind: advantage, name: Vermin Kin, text: "You can speak with rats, bats and other Tiny Beasts, and they won't attack you unless magically compelled." }
+      - { kind: advantage, name: Dread Visage, text: "You gain proficiency in the Intimidation skill, and you have Advantage on Charisma (Intimidation) checks against Humanoids." }
+      - { kind: drawback, name: Monstrous, text: "You can't pass for human. You have Disadvantage on Charisma (Persuasion) and Charisma (Deception) checks against Humanoids, and most towns turn you away on sight." }
+      - { kind: drawback, name: Sunlight Sensitivity, text: "You have Disadvantage on attack rolls and Wisdom (Perception) checks while you are in direct sunlight." }
+      - { kind: drawback, name: Grave Soil, text: "You must finish a Long Rest lying in earth, a grave or a coffin lined with soil. Otherwise you gain no benefit from it." }
+
+  - id: highblood
+    name: Highblood
+    tagline: "Old names, old castles, old rules."
+    inspiration: "The aristocratic vampire of folklore, bound by thresholds, mirrors and running water."
+    classes: [vampire]
+    type: Undead
+    shared: vampiric-nature
+    traits:
+      - { kind: advantage, name: Shadowless, text: "You have no reflection and cast no shadow. You can't be seen in mirrors or on any recording, and you have Advantage on Dexterity (Stealth) checks in Dim Light." }
+      - { kind: advantage, name: Lordly Presence, text: "Once per Long Rest, you can take an action to command a Humanoid within 30 feet that can hear you: it must succeed on a Wisdom saving throw (DC 8 + your Proficiency Bonus + your Charisma modifier) or have the Charmed condition for 1 hour. The condition ends early if you or your allies deal damage to it. From 5th level you can do this twice per Long Rest." }
+      - { kind: drawback, name: Threshold, text: "You can't enter a residence without an invitation from one of its occupants." }
+      - { kind: drawback, name: Running Water, text: "You can't willingly cross running water except by bridge or boat. If you're submerged in running water, you take 2d6 Acid damage at the start of each of your turns." }
+      - { kind: drawback, name: Sacred Aversion, text: "You have Disadvantage on attack rolls against a creature that is holding a holy symbol or a sprig of garlic in plain sight." }
+      - { kind: drawback, name: Sun-Weary, text: "In direct sunlight you can't use Lordly Presence, and you have Disadvantage on ability checks." }
+
+  - id: dhampir
+    name: Dhampir
+    tagline: "Born of a living mother and a dead father."
+    inspiration: "The half-vampire hunter of folklore."
+    classes: [hunter, occultist]
+    type: Humanoid
+    size: Medium
+    speed: 30
+    traits:
+      - { kind: advantage, name: Darkvision, text: "You have Darkvision out to 60 feet." }
+      - { kind: advantage, name: Deathsense, text: "You always know when an Undead is within 60 feet of you, though not where." }
+      - { kind: advantage, name: Half-Dead, text: "You have Resistance to Necrotic damage, and you have Advantage on saving throws to avoid or end the Charmed condition when an Undead causes it." }
+      - { kind: drawback, name: Pale Thirst, text: "You must drink a pint of blood each week. Each week you don't, you gain one level of Exhaustion that can't be removed until you drink." }
+      - { kind: drawback, name: Marked Blood, text: "Vampires and werewolves can smell what you are. They have Advantage on checks to find or track you." }

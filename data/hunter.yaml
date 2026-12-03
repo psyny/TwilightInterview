@@ -1,0 +1,649 @@
+# Hunter class rules data (v3). Text fields are Typst markup.
+#
+# Talents (general): type, tags, cost (talent points per rank), requires, ranks.
+# Disciplines are sections (like vampire Dominions). Each has a Discipline talent with ranks I–V, section talents,
+# and Arts. Arts are our own (no SRD spells); Discipline rank r is balanced like a spell of level r.
+#   art: { id, name, type, tags, cost, rank (minimum Discipline rank), free? (costs no supplies),
+#          concentration?, range, scaling: { label, values: [I..V] }, text }
+# Using an Art costs 1 supply unless it is marked free. Effects use your Discipline rank.
+
+id: hunter
+name: Hunter
+hit_die: d10
+primary: Dexterity and Intelligence
+saves: [DEX, INT]
+skills:
+  choose: 3
+  from: [Animal Handling, Athletics, Insight, Investigation, Medicine, Nature, Perception, Religion, Stealth, Survival]
+armor: [Light armor, Medium armor, Shields]
+weapons: [Simple weapons, Martial weapons]
+equipment: { a: "Studded Leather Armor, Light Crossbow, 20 Bolts, 5 silver Bolts, Shortsword, Explorer's Pack, 2 flasks of Holy Water, 5 GP", b_gold: 150 }
+races: [human, dhampir]
+
+discipline_rank_cost: 2
+discipline_ranks:
+  - { rank: 1, level: 1 }
+  - { rank: 2, level: 5 }
+  - { rank: 3, level: 9 }
+  - { rank: 4, level: 13 }
+  - { rank: 5, level: 17 }
+
+progression:
+  columns:
+    - { key: level, label: Level }
+    - { key: pb, label: Prof. }
+    - { key: features, label: Features }
+    - { key: talents, label: Talent Pts. }
+    - { key: quarry, label: Quarry Die }
+    - { key: vigilance, label: Vigilance }
+    - { key: supplies, label: Supplies }
+    - { key: max_rank, label: Max Rank }
+  rows:
+    - { level: 1,  pb: "+2", talents: 2,  quarry: d6,  vigilance: "+0", supplies: 2,  max_rank: I,   features: [Weapon Mastery, Quarry, Prepare, On Watch, Hunter's Kit, Disciplines, Talents] }
+    - { level: 2,  pb: "+2", talents: 3,  quarry: d6,  vigilance: "+0", supplies: 2,  max_rank: I,   features: [Steady Hands] }
+    - { level: 3,  pb: "+2", talents: 4,  quarry: d6,  vigilance: "+0", supplies: 3,  max_rank: I,   features: ["Choice Node: Hunter's Creed", Know Thy Enemy] }
+    - { level: 4,  pb: "+2", talents: 5,  quarry: d6,  vigilance: "+0", supplies: 3,  max_rank: I,   features: [Ability Score Improvement] }
+    - { level: 5,  pb: "+3", talents: 6,  quarry: d8,  vigilance: "+1", supplies: 4,  max_rank: II,  features: [Vigilance] }
+    - { level: 6,  pb: "+3", talents: 7,  quarry: d8,  vigilance: "+1", supplies: 4,  max_rank: II,  features: [Quick Hands] }
+    - { level: 7,  pb: "+3", talents: 8,  quarry: d8,  vigilance: "+1", supplies: 5,  max_rank: II,  features: [Evasion] }
+    - { level: 8,  pb: "+3", talents: 9,  quarry: d8,  vigilance: "+1", supplies: 5,  max_rank: II,  features: [Ability Score Improvement] }
+    - { level: 9,  pb: "+4", talents: 10, quarry: d8,  vigilance: "+1", supplies: 6,  max_rank: III, features: ["—"] }
+    - { level: 10, pb: "+4", talents: 11, quarry: d8,  vigilance: "+1", supplies: 6,  max_rank: III, features: [Never Unready] }
+    - { level: 11, pb: "+4", talents: 12, quarry: d10, vigilance: "+2", supplies: 7,  max_rank: III, features: ["Choice Node: The Last Hunt", Vigilance improvement] }
+    - { level: 12, pb: "+4", talents: 13, quarry: d10, vigilance: "+2", supplies: 7,  max_rank: III, features: [Ability Score Improvement] }
+    - { level: 13, pb: "+5", talents: 14, quarry: d10, vigilance: "+2", supplies: 8,  max_rank: IV,  features: ["—"] }
+    - { level: 14, pb: "+5", talents: 15, quarry: d10, vigilance: "+2", supplies: 8,  max_rank: IV,  features: [Deadly Patience] }
+    - { level: 15, pb: "+5", talents: 16, quarry: d10, vigilance: "+2", supplies: 9,  max_rank: IV,  features: [Relentless Pursuer] }
+    - { level: 16, pb: "+5", talents: 17, quarry: d10, vigilance: "+2", supplies: 9,  max_rank: IV,  features: [Ability Score Improvement] }
+    - { level: 17, pb: "+6", talents: 18, quarry: d12, vigilance: "+3", supplies: 10, max_rank: V,   features: ["Choice Node: Legend of the Hunt", Vigilance improvement] }
+    - { level: 18, pb: "+6", talents: 19, quarry: d12, vigilance: "+3", supplies: 10, max_rank: V,   features: [Hunter's Senses] }
+    - { level: 19, pb: "+6", talents: 20, quarry: d12, vigilance: "+3", supplies: 11, max_rank: V,   features: [Epic Boon] }
+    - { level: 20, pb: "+6", talents: 21, quarry: d12, vigilance: "+3", supplies: 11, max_rank: V,   features: [Apex Hunter] }
+
+preparations:
+  - { name: Aim,       text: "Your next weapon attack before the end of your next turn has Advantage and ignores Half Cover and Three-Quarters Cover." }
+  - { name: Set Trap,  text: "You set one trap you know in an unoccupied space within 5 feet of you." }
+  - { name: Brace,     text: "Until the start of your next turn, you gain a +2 bonus to AC and have Advantage on Dexterity saving throws." }
+  - { name: Read the Field, text: "You make a Wisdom (Perception) or Intelligence (Investigation) check. You learn the location of each hidden or Invisible creature within 60 feet of you whose Dexterity (Stealth) your check beats, and those that were hidden are no longer hidden from you." }
+  - { name: Use an Art, text: "You use one Art that takes an action." }
+
+traps:
+  - { name: Snare,        basic: true, text: "Dexterity save, or the creature has the *Restrained* condition. It can escape with an action and a successful Strength (Athletics) check against your trap DC." }
+  - { name: Spike Trap,   basic: true, text: "Dexterity save. On a failure the creature takes 2d6 Piercing damage and its Speed becomes 0 until the end of its turn; on a success it takes half damage. The damage becomes 3d6 at hunter level 5, 4d6 at 11 and 5d6 at 17." }
+  - { name: Galvanic Coil, basic: true, text: "Dexterity save. On a failure the creature takes 2d6 Lightning damage and can't take Reactions until the start of its next turn; on a success it takes half damage. The damage becomes 3d6 at hunter level 5, 4d6 at 11 and 5d6 at 17." }
+  - { name: Tripwire Bell, basic: true, text: "No save. A bell rings, and you can make a Watch Shot against the creature even if you aren't On Watch (it still uses a Reaction)." }
+
+# ===================================================================================
+# General talents
+# ===================================================================================
+talents:
+  # --- shooting
+  - id: deadeye
+    name: Deadeye
+    type: passive
+    tags: [shot, aim, damage]
+    cost: 1
+    ranks:
+      - text: "When an attack you Aimed hits, it deals an extra 1d6 damage."
+      - { level: 5, text: "The extra damage becomes 2d6." }
+      - { level: 11, text: "The extra damage becomes 3d6, and attacks you Aimed score a Critical Hit on a roll of 19 or 20." }
+  - id: ricochet
+    name: Ricochet
+    type: passive
+    tags: [shot]
+    cost: 2
+    ranks:
+      - text: "Once per turn, when you miss with a ranged Watch Shot, you can make the attack again against a different creature within 10 feet of the first."
+  - id: pinning-shot
+    name: Pinning Shot
+    type: passive
+    tags: [shot, control]
+    cost: 2
+    ranks:
+      - text: "When you hit a creature with a Watch Shot during its movement, its Speed becomes 0 for the rest of the turn."
+  - id: volley
+    name: Volley
+    type: passive
+    tags: [shot, damage]
+    cost: 3
+    requires: { level: 9 }
+    ranks:
+      - text: "When you make a ranged Watch Shot, you can attack two creatures within 5 feet of each other instead of one. Make a separate attack roll for each."
+  - id: point-blank
+    name: Point Blank
+    type: passive
+    tags: [shot]
+    cost: 1
+    ranks:
+      - text: "Being within 5 feet of an enemy doesn't give you Disadvantage on ranged attack rolls, and you can make Opportunity Attacks with a ranged weapon."
+  - id: long-shot
+    name: Long Shot
+    type: passive
+    tags: [shot, aim]
+    cost: 1
+    ranks:
+      - text: "Attacks you Aimed don't have Disadvantage at long range, and your On Watch range uses your weapon's long range."
+  - id: quick-reload
+    name: Quick Reload
+    type: passive
+    tags: [shot, weapon]
+    cost: 1
+    ranks:
+      - text: "You ignore the Loading property of weapons, and you can draw or stow a weapon as part of a Watch Shot."
+  - id: weapon-training
+    name: Weapon Training
+    type: passive
+    tags: [weapon]
+    cost: 1
+    ranks:
+      - text: "You can use the mastery property of one more kind of weapon."
+      - { level: 5, text: "You can use the mastery property of one more kind of weapon." }
+  - id: knife-in-the-dark
+    name: Knife in the Dark
+    type: bonus
+    tags: [shot, quarry, damage]
+    cost: 2
+    ranks:
+      - text: "As a Bonus Action, you can make one ranged attack against your Quarry with a Light weapon that has the Thrown property, such as a dagger. Don't add your ability modifier to the damage unless it's negative."
+
+  # --- traps
+  - id: trap-launcher
+    name: Trap Launcher
+    type: passive
+    tags: [trap]
+    cost: 2
+    ranks:
+      - text: "When you Set Trap, you can place the trap in an unoccupied space up to 30 feet away instead of within 5 feet."
+  - id: chain-reaction
+    name: Chain Reaction
+    type: reaction
+    tags: [trap, shot]
+    cost: 2
+    ranks:
+      - text: "When one of your traps triggers on a creature, you can take a Reaction to make a Watch Shot against it with Advantage, even if you aren't On Watch."
+  - id: master-trapper
+    name: Master Trapper
+    type: passive
+    tags: [trap]
+    cost: 2
+    ranks:
+      - text: "You can have two more traps active at once."
+      - { level: 9, text: "You can have two more traps active, and your trap DC increases by 1." }
+  - id: rigged-arts
+    name: Rigged Arts
+    type: passive
+    tags: [trap, arts]
+    cost: 3
+    requires: { level: 5 }
+    ranks:
+      - text: >-
+          When you use an Art that targets a creature, a point or an area, you can rig it as a trap in an unoccupied
+          space within 30 feet instead. It counts as one of your active traps and triggers like one; the Art then takes
+          effect, centered on or targeting the creature that triggered it. A rigged Art lasts 1 hour and needs no
+          Concentration until it triggers.
+
+  # --- control and lore
+  - id: pursuers-mark
+    name: Pursuer's Mark
+    type: passive
+    tags: [quarry, control]
+    cost: 2
+    ranks:
+      - text: "While your Quarry is within your weapon's range, its Speed is reduced by 10 feet, and it can't take the Disengage action."
+  - id: call-the-weakness
+    name: Call the Weakness
+    type: bonus
+    tags: [support, quarry, lore]
+    cost: 2
+    ranks:
+      - text: "As a Bonus Action, you shout where to strike. The next time an ally hits your Quarry before the start of your next turn, the ally adds one roll of your Quarry Die to the damage."
+  - id: monster-lore
+    name: Monster Lore
+    type: passive
+    tags: [lore, quarry]
+    cost: 1
+    ranks:
+      - text: "When you use Know Thy Enemy, you also learn one of the creature's weaknesses (such as sunlight, silver or running water), and once per turn you add your Intelligence modifier to the damage of a Watch Shot against your Quarry."
+  - id: weak-spot
+    name: Weak Spot
+    type: passive
+    tags: [lore, quarry]
+    cost: 2
+    requires: { talents: [monster-lore] }
+    ranks:
+      - text: "Your Watch Shots against your Quarry score a Critical Hit on a roll of 19 or 20."
+  - id: tracker
+    name: Tracker
+    type: passive
+    tags: [tracking, quarry]
+    cost: 1
+    ranks:
+      - text: "You have Advantage on Wisdom (Survival) checks to track, and you know the direction to your Quarry while it is within 1 mile of you."
+
+  # --- survival and supplies
+  - id: tumble
+    name: Tumble
+    type: reaction
+    tags: [defense, mobility]
+    cost: 1
+    ranks:
+      - text: "When a creature you can see makes an attack roll against you, you can take a Reaction to gain a +2 bonus to AC against it. After the attack, you can move 5 feet without provoking Opportunity Attacks."
+  - id: spring-away
+    name: Spring Away
+    type: reaction
+    tags: [mobility]
+    cost: 1
+    ranks:
+      - text: "When a creature ends its movement within 5 feet of you, you can take a Reaction to move up to half your Speed without provoking Opportunity Attacks."
+  - id: iron-nerve
+    name: Iron Nerve
+    type: passive
+    tags: [defense]
+    cost: 1
+    ranks:
+      - text: "You have Advantage on saving throws against the Charmed and Frightened conditions."
+  - id: field-medic
+    name: Field Medic
+    type: bonus
+    tags: [healing, support]
+    cost: 1
+    ranks:
+      - text: "As a Bonus Action, you can use a Healer's Kit on a creature within 5 feet. It regains Hit Points equal to 1d6 + your Intelligence modifier + your Proficiency Bonus, and it can't regain Hit Points from this talent again until it finishes a Short or Long Rest."
+  - id: hunters-intuition
+    name: Hunter's Intuition
+    type: passive
+    tags: [initiative, defense]
+    cost: 1
+    ranks:
+      - text: "You add your Wisdom modifier to your Initiative rolls, and you can't be Surprised while you're On Watch."
+  - id: deep-bandolier
+    name: Deep Bandolier
+    type: passive
+    tags: [supplies]
+    cost: 1
+    ranks:
+      - text: "You gain 2 more supplies per Long Rest."
+      - { level: 7, text: "You gain 2 more supplies per Long Rest." }
+  - id: resupply
+    name: Resupply
+    type: passive
+    tags: [supplies]
+    cost: 2
+    ranks:
+      - text: "When you finish a Short Rest, you regain up to half your supplies (round down). Once you do so, you can't again until you finish a Long Rest."
+  - id: extra-vigilance
+    name: Extra Vigilance
+    type: passive
+    tags: [vigilance]
+    cost: 4
+    requires: { level: 11 }
+    ranks:
+      - text: "Your Vigilance increases by 1."
+
+# ===================================================================================
+# Disciplines
+# ===================================================================================
+disciplines:
+  # ---------------------------------------------------------------- GALVANICS
+  - id: galvanics
+    name: Galvanics
+    ability: INT
+    element: Lightning
+    blurb: "The new science: coils, batteries and crossbows that spit lightning into the dark. The hunter's own element."
+    attunement: "You have Resistance to Lightning damage."
+    talents:
+      - id: arc-chain
+        name: Arc Chain
+        type: passive
+        tags: [lightning, damage]
+        cost: 2
+        ranks:
+          - text: "Once per turn, when one of your traps, Arts or attacks deals Lightning damage to a creature, the current arcs to one other creature within 10 feet of it, which takes Lightning damage equal to your Intelligence modifier + your rank in Galvanics."
+    arts:
+      - id: spark-gun
+        name: Spark Gun
+        type: action
+        tags: [lightning, damage, shot]
+        cost: 1
+        rank: 1
+        free: true
+        range: 60 feet
+        scaling: { label: Damage, values: [1d10, 2d10, 2d10, 3d10, 4d10] }
+        text: "Make a ranged attack with your galvanic pistol, using your Art attack bonus. On a hit the target takes the Lightning damage shown. While you're On Watch, you can make a Watch Shot with the pistol instead of a weapon, against a creature within its range."
+      - id: charged-bolts
+        name: Charged Bolts
+        type: action
+        tags: [preparation, lightning, shot]
+        cost: 1
+        rank: 1
+        free: true
+        range: Self
+        scaling: { label: Extra damage, values: [1d8, 1d8, 2d8, 2d8, 3d8] }
+        text: "A new preparation, *Charge:* the next ranged weapon hit you make before the end of your next turn deals the extra Lightning damage shown, and the target can't take Reactions until the start of its next turn."
+      - id: storm-lantern
+        name: Storm Lantern
+        type: bonus
+        tags: [lightning, trap, control, concentration]
+        cost: 1
+        rank: 1
+        concentration: true
+        range: 30 feet
+        scaling: { label: Damage, values: [1d8, 2d8, 3d8, 4d8, 5d8] }
+        text: "As a Bonus Action, you set a galvanic lantern in an unoccupied space within range and switch it on for 1 minute. Whenever a creature ends its movement within 10 feet of the lantern, it makes a Dexterity save, taking the Lightning damage shown on a failure or half as much on a success. A creature makes this save only once per turn."
+      - id: shock-net
+        name: Shock Net
+        type: action
+        tags: [lightning, control, area, concentration]
+        cost: 1
+        rank: 2
+        concentration: true
+        range: 60 feet
+        scaling: { label: Damage per turn, values: ["—", 2d6, 3d6, 4d6, 5d6] }
+        text: "A charged net covers a 20-foot cube within range for 1 minute. A creature in it when it lands, or that enters it, must succeed on a Dexterity save or have the Restrained condition. While Restrained in the net, it takes the Lightning damage shown at the start of each of its turns. It can escape with an action and a successful Strength (Athletics) check against your Art save DC."
+      - id: galvanic-discharge
+        name: Galvanic Discharge
+        type: action
+        tags: [lightning, damage, area]
+        cost: 2
+        rank: 3
+        range: Self (100-foot line)
+        scaling: { label: Damage, values: ["—", "—", 8d6, 9d6, 10d6] }
+        text: "Your coil discharges in a 5-foot-wide line. Each creature in it makes a Dexterity saving throw, taking Lightning damage on a failure or half on a success."
+      - id: storm-rod
+        name: Storm Rod
+        type: action
+        tags: [lightning, damage, area, concentration]
+        cost: 2
+        rank: 3
+        concentration: true
+        range: 120 feet
+        scaling: { label: Damage, values: ["—", "—", 3d10, 4d10, 5d10] }
+        text: "You plant a lightning rod and call the storm for 10 minutes. When you plant it, and as an action on each of your later turns, lightning strikes a point you choose within range: each creature within 5 feet of that point makes a Dexterity save, taking the Lightning damage shown on a failure or half as much on a success."
+
+  # ---------------------------------------------------------------- ALCHEMY
+  - id: alchemy
+    name: Alchemy
+    ability: INT
+    element: Any
+    blurb: "Flasks, powders and tinctures. Alchemy reaches every element, at the price of supplies."
+    attunement: "You gain proficiency with Alchemist's Supplies, and you have Advantage on saving throws against poison."
+    talents:
+      - id: long-arm
+        name: Long Arm
+        type: passive
+        tags: [alchemy, bomb]
+        cost: 1
+        ranks:
+          - text: "You can throw bombs and flasks up to 60 feet."
+      - id: volatile-mix
+        name: Volatile Mix
+        type: passive
+        tags: [alchemy, bomb, damage]
+        cost: 2
+        requires: { discipline: { id: alchemy, rank: 2 } }
+        ranks:
+          - text: "Your bombs burst in a 10-foot-radius sphere instead of 5 feet."
+          - { level: 11, text: "Creatures in the center 5 feet of the burst have Disadvantage on the save." }
+      - id: reactive-compounds
+        name: Reactive Compounds
+        type: passive
+        tags: [alchemy, bomb, control]
+        cost: 2
+        ranks:
+          - text: "Your bombs leave a lingering effect on creatures that fail the save, until the end of their next turn: *acid*, −2 to AC; *cold*, Speed reduced by 10 feet; *fire*, 1d6 Fire damage at the start of its turn; *lightning*, no Reactions; *poison*, the Poisoned condition."
+    arts:
+      - id: bomb
+        name: Bomb
+        type: action
+        tags: [alchemy, bomb, damage, area]
+        cost: 1
+        rank: 1
+        range: 30 feet
+        scaling: { label: Damage, values: [2d6, 4d6, 5d6, 6d6, 8d6] }
+        text: "You throw a bomb at a point within range. Each creature in a 5-foot-radius sphere centered there makes a Dexterity save, taking the damage shown on a failure or half as much on a success. Choose its damage type when you throw it: Acid, Cold, Fire, Lightning or Poison."
+      - id: smoke-bomb
+        name: Smoke Bomb
+        type: action
+        tags: [alchemy, preparation, stealth]
+        cost: 1
+        rank: 1
+        free: true
+        range: 30 feet
+        scaling: { label: Radius, values: [10 feet, 15 feet, 15 feet, 20 feet, 20 feet] }
+        text: "A new preparation, *Smoke Bomb:* you throw a smoke bomb at a point within range. A sphere of smoke with the radius shown, centered there, is Heavily Obscured until the end of your next turn."
+      - id: healing-draught
+        name: Healing Draught
+        type: bonus
+        tags: [alchemy, potion, healing]
+        cost: 1
+        rank: 1
+        range: Touch
+        scaling: { label: Healing, values: [2d4, 3d4, 4d4, 5d4, 6d4] }
+        text: "As a Bonus Action, you drink a draught or give one to a creature within 5 feet. The drinker regains the Hit Points shown + your Intelligence modifier."
+      - id: fortifying-elixir
+        name: Fortifying Elixir
+        type: bonus
+        tags: [alchemy, potion, support]
+        cost: 1
+        rank: 1
+        range: Touch
+        scaling: { label: Types, values: ["1", "1", "2", "2", "3"] }
+        text: "As a Bonus Action, you drink an elixir or give one to a creature within 5 feet. For 1 hour, the drinker has Resistance to the number of damage types shown, chosen when you mix it from Acid, Cold, Fire, Lightning, Necrotic and Poison."
+      - id: paralytic-toxin
+        name: Paralytic Toxin
+        type: action
+        tags: [alchemy, preparation, poison, control]
+        cost: 1
+        rank: 2
+        range: Self
+        scaling: { label: Paralysis, values: ["—", 1 turn, 1 turn, 1 minute (save ends), 1 minute (save ends)] }
+        text: "A new preparation, *Coat Blade:* the next weapon hit you make before the end of your next turn forces a Constitution save. On a failure the target has the Poisoned condition for 1 minute; if it was already Poisoned, it has the Paralyzed condition for the duration shown instead."
+      - id: cleansing-tonic
+        name: Cleansing Tonic
+        type: action
+        tags: [alchemy, potion, healing]
+        cost: 1
+        rank: 2
+        range: Touch
+        scaling: { label: Cures, values: ["—", "Poisoned, Blinded, Deafened", "+ a disease", "+ Charmed, Paralyzed", "+ one Exhaustion level, curses"] }
+        text: "You drink the tonic or give it to a creature within 5 feet. The drinker is cured of everything shown for your rank and the ranks below it."
+
+  # ---------------------------------------------------------------- SACRAMENTS
+  - id: sacraments
+    name: Sacraments
+    ability: WIS
+    element: Radiant
+    blurb: "Holy water, consecrated salt, prayers said over bolts. The only Discipline that is truly magic."
+    attunement: "Sacrament Arts are magical. You always know if a creature within 30 feet is Undead or a Fiend."
+    talents:
+      - id: holy-water-mine
+        name: Holy Water Mine
+        type: action
+        tags: [trap, radiant, damage]
+        cost: 1
+        ranks:
+          - text: "You learn a new trap. *Holy Water Mine:* each Undead or Fiend within 10 feet of the trap makes a Dexterity save, taking 2d8 Radiant damage on a failure or half as much on a success. The damage increases by 1d8 at hunter levels 5, 11 and 17."
+      - id: flash-powder
+        name: Flash Powder
+        type: action
+        tags: [trap, sunlight, control]
+        cost: 1
+        ranks:
+          - text: "You learn a new trap. *Flash Powder:* each creature within 10 feet of the trap must succeed on a Constitution save or have the Blinded condition until the end of its next turn. The flash counts as sunlight for an instant."
+    arts:
+      - id: hallowed-bolt
+        name: Hallowed Bolt
+        type: action
+        tags: [preparation, radiant, shot]
+        cost: 1
+        rank: 1
+        free: true
+        range: Self
+        scaling: { label: Extra damage, values: [1d8, 1d8, 2d8, 2d8, 3d8] }
+        text: "A new preparation, *Bless Bolt:* the next weapon hit you make before the end of your next turn deals the extra Radiant damage shown. If the target is an Undead or a Fiend, it also can't regain Hit Points until the start of your next turn."
+      - id: ward-salts
+        name: Ward Salts
+        type: action
+        tags: [radiant, defense, area]
+        cost: 1
+        rank: 1
+        range: Self
+        scaling: { label: Circle, values: [5-foot radius, 10-foot radius, 15-foot radius, 20-foot radius, 30-foot radius] }
+        text: "You pour a circle of consecrated salt with the radius shown, centered on you, that lasts 1 hour. Undead and Fiends can't willingly enter it, and they have Disadvantage on attack rolls against creatures inside it."
+      - id: consecrate
+        name: Consecrate
+        type: action
+        tags: [radiant, damage, area, concentration]
+        cost: 1
+        rank: 2
+        concentration: true
+        range: 60 feet
+        scaling: { label: Damage, values: ["—", 2d6, 3d6, 4d6, 5d6] }
+        text: "You bless a 20-foot-radius area centered on a point within range for 1 minute. An Undead or a Fiend that enters it or starts its turn there takes the Radiant damage shown (only once per turn), and it can't become hidden there."
+      - id: sunflare
+        name: Sunflare
+        type: action
+        tags: [radiant, sunlight, area]
+        cost: 2
+        rank: 3
+        range: 60 feet
+        scaling: { label: Duration, values: ["—", "—", 1 round, 1 minute, 10 minutes] }
+        text: "A flare of captured dawn bursts at a point within range and fills a 60-foot-radius sphere with Bright Light that *counts as sunlight* for the duration shown. Each vampire in it when it ignites makes a Constitution save, taking 4d10 Radiant damage on a failure or half as much on a success."
+      - id: exorcism
+        name: Exorcism
+        type: action
+        tags: [radiant, control, concentration]
+        cost: 2
+        rank: 4
+        concentration: true
+        range: 60 feet
+        scaling: { label: Targets, values: ["—", "—", "—", "1", "2"] }
+        text: "Choose Undead or Fiends you can see within range, up to the number shown. Each must succeed on a Charisma save or be banished from this world while your Concentration lasts, up to 1 minute. If your Concentration ends early, a banished creature returns to the space it left, or the nearest unoccupied one. If it stays banished for the full minute, it doesn't come back."
+
+  # ---------------------------------------------------------------- SNARES
+  - id: snares
+    name: Snares
+    ability: INT
+    element: none
+    blurb: "Nets, wires, bolas and jaws of iron. Snares win the fight by making sure the monster can't move."
+    attunement: "Your trap DC increases by 1."
+    talents:
+      - id: iron-jaws
+        name: Iron Jaws
+        type: action
+        tags: [trap, damage, control]
+        cost: 1
+        ranks:
+          - text: "You learn a new trap. *Iron Jaws:* Dexterity save. On a failure the creature takes 1d10 Piercing damage and has the Restrained condition (escape as Snare). The damage increases by 1d10 at hunter levels 5, 11 and 17."
+      - id: silver-wire
+        name: Silver Wire
+        type: action
+        tags: [trap, silver, control]
+        cost: 1
+        ranks:
+          - text: "You learn a new trap. *Silver Wire:* Strength save, or the creature takes 2d6 Slashing damage and has the Restrained condition (escape as Snare). The damage is silver, which triggers Silver Bane in werewolves."
+    arts:
+      - id: bola-shot
+        name: Bola Shot
+        type: action
+        tags: [preparation, control, shot]
+        cost: 1
+        rank: 1
+        free: true
+        range: Self
+        scaling: { label: Size, values: [Large, Large, Huge, Huge, Gargantuan] }
+        text: "A new preparation, *Load Bola:* the next ranged weapon hit you make before the end of your next turn forces a target of the size shown or smaller to make a Strength save or have the Restrained condition until the end of its next turn."
+      - id: net-launcher
+        name: Net Launcher
+        type: action
+        tags: [control, area, concentration]
+        cost: 1
+        rank: 1
+        concentration: true
+        range: 60 feet
+        scaling: { label: Area, values: [10-foot cube, 20-foot cube, 20-foot cube, 30-foot cube, 40-foot cube] }
+        text: "Sticky netting fills a cube of the size shown within range for 1 hour; it is Difficult Terrain. A creature in it when it lands, or that enters it, must succeed on a Dexterity save or have the Restrained condition. It can escape with an action and a successful Strength (Athletics) check against your trap DC."
+      - id: caltrop-field
+        name: Caltrop Field
+        type: action
+        tags: [control, damage, area, concentration]
+        cost: 1
+        rank: 2
+        concentration: true
+        range: 60 feet
+        scaling: { label: Damage per 5 feet, values: ["—", 2d4, 2d4, 3d4, 4d4] }
+        text: "You scatter iron caltrops over a 20-foot-radius area centered on a point within range, for 10 minutes. The area is Difficult Terrain, and a creature takes the Piercing damage shown for every 5 feet it moves in it."
+      - id: paralytic-dart
+        name: Paralytic Dart
+        type: action
+        tags: [poison, control, concentration]
+        cost: 1
+        rank: 2
+        concentration: true
+        range: 60 feet
+        scaling: { label: Targets, values: ["—", 1 Humanoid, 2 Humanoids, 3 Humanoids, 1 creature] }
+        text: "You fire paralytic darts at up to the targets shown, each within range. Each target must succeed on a Constitution save or have the Paralyzed condition for 1 minute. It repeats the save at the end of each of its turns, ending the effect on itself on a success. Undead are immune."
+
+# Choice nodes define the main way the character plays; talents customize it.
+nodes:
+  - level: 3
+    name: Hunter's Creed
+    blurb: "At 3rd level, you commit to the way you hunt. This choice shapes how you fight for the rest of your career."
+    options:
+      - id: sniper
+        name: Sniper
+        text: >-
+          You kill from far away. Your weapon ranges are doubled for Watch Shots. If you're hidden when you make a
+          Watch Shot, you stay hidden whether you hit or miss. Your first Watch Shot each round against a creature
+          that hasn't seen you this combat deals extra damage equal to one roll of your Quarry Die, in addition to any
+          damage from Quarry.
+      - id: trapmaster
+        name: Trapmaster
+        text: "You turn the ground into a weapon. When you Set Trap, you set two traps instead of one. Your trap DC increases by 1, and you can have two more traps active at once."
+      - id: alchemist
+        name: Alchemist
+        text: >-
+          You fight with flasks. You gain one free rank in the Alchemy Discipline; if it would exceed your Max Rank,
+          you gain it as soon as your Max Rank allows. You also gain proficiency with the Poisoner's Kit, and your
+          supplies increase by your Intelligence modifier (minimum 1). Once per round, when you make a Watch Shot, you
+          can throw a Bomb at the creature instead of making the attack; it costs a supply as usual.
+      - id: inquisitor
+        name: Inquisitor
+        text: >-
+          You hunt the supernatural. Your Quarry can't regain Hit Points while it is within your weapon's range, it has
+          Disadvantage on saving throws against your Arts, and you can mark a Quarry as part of using an Art.
+      - id: slayer
+        name: Slayer
+        text: >-
+          You hunt up close, with stake and blade. You gain proficiency with Heavy armor. When you take the Attack
+          action, you can attack twice instead of once if both attacks use melee weapons. While you're On Watch, you
+          can also make Watch Shots with a melee weapon, against a creature within your reach that moves or makes an
+          attack roll.
+
+  - level: 11
+    name: The Last Hunt
+    blurb: "At 11th level, you become the hunter the night fears. Choose one."
+    options:
+      - id: ghost-of-the-hunt
+        name: Ghost of the Hunt
+        text: "After you make a Watch Shot, you can move up to 10 feet without provoking Opportunity Attacks."
+      - id: arsenal
+        name: Arsenal
+        text: "When you take the Prepare action, you choose two different preparations instead of one."
+      - id: executioner
+        name: Executioner
+        text: "Your Watch Shots against a Bloodied creature score a Critical Hit on a roll of 18 to 20."
+
+  - level: 17
+    name: Legend of the Hunt
+    blurb: "At 17th level, your name is whispered in the crypts. Choose one."
+    options:
+      - id: nemesis
+        name: Nemesis
+        text: "You always know where your Quarry is while it is on the same plane as you, and it has Disadvantage on attack rolls against creatures other than you."
+      - id: warden
+        name: Warden
+        text: "Allies within 10 feet of one of your active traps gain a +2 bonus to Armor Class, and your traps can't be triggered by your allies."
+      - id: deadshot
+        name: Deadshot
+        text: "The damage of your Watch Shots ignores Resistance, and once per round you can reroll a Watch Shot that misses (you must use the new roll)."

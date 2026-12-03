@@ -1,0 +1,112 @@
+# Setting backgrounds (v1). In Twilight Interview, players can only use these backgrounds.
+# Format follows the 2024 rules: three abilities (+2/+1 or +1/+1/+1 among them), one Origin feat,
+# two skills, one tool, and starting equipment (option A, or 50 GP). Text fields are Typst markup.
+
+backgrounds:
+  - id: bereaved
+    name: Bereaved
+    text: "The night took someone from you. You found what was left, and you have been looking for the thing that did it ever since."
+    abilities: [STR, CON, WIS]
+    feat: Alert
+    skills: [Investigation, Perception]
+    tool: Tinker's Tools
+    equipment: "Tinker's Tools, a locket or keepsake of the lost, Traveler's Clothes, Hooded Lantern, 2 flasks of Oil, 15 GP"
+
+  - id: blood-servant
+    name: Blood Servant
+    text: "You served in a house where the masters never ate at their own table. You poured the wine, kept the secrets, and sometimes gave your wrist."
+    abilities: [DEX, WIS, CHA]
+    feat: Lucky
+    skills: [Insight, Stealth]
+    tool: Cook's Utensils
+    equipment: "Cook's Utensils, Fine Clothes, a ring of household keys, a small silver bell, 12 GP"
+
+  - id: gravedigger
+    name: Gravedigger
+    text: "You buried the town's dead, and you learned which graves are disturbed by morning."
+    abilities: [STR, CON, WIS]
+    feat: Tough
+    skills: [Athletics, Religion]
+    tool: Mason's Tools
+    equipment: "Mason's Tools, Shovel, Hooded Lantern, 2 flasks of Oil, Common Clothes, 10 GP"
+
+  - id: heir-of-an-old-house
+    name: Heir of an Old House
+    text: "Your family is old money and older secrets. Some of your ancestors' portraits have no reflection in the hall mirror."
+    abilities: [STR, INT, CHA]
+    feat: Skilled
+    skills: [History, Persuasion]
+    tool: Gaming Set (choose one)
+    equipment: "Gaming Set, Fine Clothes, signet ring, letter of introduction, 25 GP"
+
+  - id: night-physician
+    name: Night Physician
+    text: "You tended the sick and the strangely pale. You have seen wounds no animal made, and closed them without asking questions."
+    abilities: [DEX, INT, WIS]
+    feat: Healer
+    skills: [Medicine, Investigation]
+    tool: Herbalism Kit
+    equipment: "Herbalism Kit, Healer's Kit, Traveler's Clothes, a bone saw (Dagger), 12 GP"
+
+  - id: order-novice
+    name: Order Novice
+    text: "A quiet order of watchers took you in young. You copied files by candlelight, learned the cipher, and were told never to interfere. Then they sent you out."
+    abilities: [DEX, INT, WIS]
+    feat: Alert
+    skills: [Investigation, Stealth]
+    tool: Forgery Kit
+    equipment: "Forgery Kit, Book (blank journal), Ink and Ink Pen, Hooded Lantern, Common Clothes, a letter of credit from a bank no one has heard of, 12 GP"
+
+  - id: occult-scholar
+    name: Occult Scholar
+    text: "You collected the old accounts: diaries, confessions, church records. Most people call it folklore. You call it evidence."
+    abilities: [INT, WIS, CHA]
+    feat: Skilled
+    skills: [Arcana, History]
+    tool: Calligrapher's Supplies
+    equipment: "Calligrapher's Supplies, Book (bestiary of the night), Parchment (10 sheets), Robe, 10 GP"
+
+  - id: street-orphan
+    name: Street Orphan
+    text: "You grew up in the alleys where the night does its feeding. You know which doors to avoid, and you know how to run."
+    abilities: [DEX, CON, CHA]
+    feat: Lucky
+    skills: [Sleight of Hand, Stealth]
+    tool: Thieves' Tools
+    equipment: "Thieves' Tools, Common Clothes, a stolen silver spoon, a pouch of chalk, 16 GP"
+
+  - id: stage-player
+    name: Stage Player
+    text: "You performed in a theater that only opened after dark. The audience never applauded, and some of the actors never aged."
+    abilities: [DEX, WIS, CHA]
+    feat: Musician
+    skills: [Deception, Performance]
+    tool: Disguise Kit
+    equipment: "Disguise Kit, Costume, Musical Instrument (choose one), a playbill from a vanished troupe, 11 GP"
+
+  - id: vigil-acolyte
+    name: Vigil Acolyte
+    text: "You kept the night vigil in a church that leaves its candles burning until dawn, for reasons the bishop won't explain."
+    abilities: [INT, WIS, CHA]
+    feat: Alert
+    skills: [Insight, Religion]
+    tool: Calligrapher's Supplies
+    equipment: "Calligrapher's Supplies, Holy Symbol, Book (prayers), 2 Candles, Robe, flask of Holy Water, 8 GP"
+
+  - id: watchman
+    name: Watchman
+    text: "You walked the town walls with a lantern and a spear, and you learned that the howls past midnight are not dogs."
+    abilities: [STR, DEX, CON]
+    feat: Savage Attacker
+    skills: [Athletics, Intimidation]
+    tool: Gaming Set (choose one)
+    equipment: "Spear, Light Crossbow, 20 Bolts, Gaming Set, Hooded Lantern, Common Clothes, 10 GP"
+
+  - id: woodcutter
+    name: Woodcutter
+    text: "You worked the forest's edge, where the trees grow close and the wolves grow large. You know every trail, and every trail knows you."
+    abilities: [STR, DEX, WIS]
+    feat: Tavern Brawler
+    skills: [Nature, Survival]
+    tool: Woodcarver's Tools
+    equipment: "Woodcarver's Tools, Handaxe, Hunting Trap, Traveler's Clothes, Rope, 14 GP"

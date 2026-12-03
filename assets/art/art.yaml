@@ -1,0 +1,155 @@
+# Art slots used by the books. Each slot is an art brief for the artist.
+#
+# To supply real art: save it as assets/art/<id>.png (or .jpg / .jpeg / .webp) at the given aspect ratio.
+# The build uses it automatically; otherwise it uses a generated placeholder from assets/art/placeholders/.
+#
+# aspect: width:height. motif: placeholder silhouette (moon, wolf, fang, bow, castle, figure, eye).
+
+slots:
+  - id: cover-players
+    aspect: "8.5:11"
+    label_y: 0.45
+    motif: castle
+    title: Player's Book cover
+    brief: >-
+      Full-bleed cover. Moonlit night over a ruined gothic manor at the forest's edge. A pale vampire on the balcony,
+      a huge wolf silhouetted on the ridge, a hunter with a crossbow in the foreground shadows. Cold blues and black,
+      one strong accent of crimson. Leave the top third calm for the title.
+
+  - id: opener-intro
+    aspect: "8.5:6"
+    motif: moon
+    title: "Opener: Introduction"
+    brief: "Wide establishing shot: a misty town at dusk, lit windows, a forest beyond, a full moon rising."
+
+  - id: opener-creation
+    aspect: "8.5:6"
+    motif: figure
+    title: "Opener: Rules of the Night"
+    brief: "A candle-lit study: an old journal, a silver dagger, a vial of blood, a map pinned with a knife. Still life, warm candlelight against cold night."
+
+  - id: opener-races
+    aspect: "8.5:6"
+    motif: figure
+    title: "Opener: Races"
+    brief: "A line-up across a ballroom: a human, a glittering marble-skinned vampire, an elegant Ashen vampire, a hunched Gravekin in the shadows, a Highblood noble, a dhampir with a hood."
+
+  - id: opener-backgrounds
+    aspect: "8.5:6"
+    motif: figure
+    title: "Opener: Backgrounds"
+    brief: "A crowded tavern at night: a gravedigger with a shovel, a priest with a candle, a street child, an actor in half-removed stage paint. Everyone is looking at the door."
+
+  - id: opener-werewolf
+    aspect: "8.5:6"
+    motif: wolf
+    title: "Opener: Werewolf"
+    brief: "Mid-transformation under a full moon in a forest clearing: one side still human, one side wolf. Torn shirt, steam on the breath."
+
+  - id: opener-vampire
+    aspect: "8.5:6"
+    motif: fang
+    title: "Opener: Vampire"
+    brief: "A vampire at a candle-lit dinner table set for one; the guest slumped in the chair opposite. Velvet, silver, a single drop of blood on white linen."
+
+  - id: opener-hunter
+    aspect: "8.5:6"
+    motif: bow
+    title: "Opener: Hunter"
+    brief: "A hunter crouched on a rooftop in rain, crossbow raised, watching a lit window across the street. Traps and vials on the belt."
+
+  - id: opener-occultist
+    aspect: "8.5:6"
+    motif: eye
+    title: "Opener: Occultist"
+    brief: "A candle-lit archive at night: shelves of bound files, an occultist at a desk with a magnifying glass and a hand mirror. In the mirror, the room behind them holds a figure who isn't in the room."
+
+  - id: opener-reference
+    aspect: "8.5:6"
+    motif: moon
+    title: "Opener: Quick Reference"
+    brief: "A hunter's journal lying open on a table: sketches of fangs and claws, a moon-phase calendar, pressed wolfsbane. Candlelight."
+
+  - id: race-human
+    aspect: "3:2"
+    motif: figure
+    title: Human portrait
+    brief: "A tired, determined person in practical clothes holding a lantern. Ordinary, brave."
+
+  - id: race-glimmerborn
+    aspect: "3:2"
+    motif: figure
+    title: Glimmerborn portrait
+    brief: "A flawless, marble-pale vampire standing in a shaft of sunlight, skin glittering like frost. Golden or crimson eyes, calm and unnerving."
+
+  - id: race-ashen
+    aspect: "3:2"
+    motif: figure
+    title: Ashen portrait
+    brief: "An elegant vampire in old-fashioned finery by candlelight, lace and velvet, a melancholy expression. Hands folded, rings."
+
+  - id: race-gravekin
+    aspect: "3:2"
+    motif: figure
+    title: Gravekin portrait
+    brief: "A bald, gaunt, long-fingered vampire with rat-like fangs, rising from a cellar, rats around its feet."
+
+  - id: race-highblood
+    aspect: "3:2"
+    motif: castle
+    title: Highblood portrait
+    brief: "An aristocratic vampire in a high-collared cloak at a castle door, an empty mirror behind them."
+
+  - id: race-dhampir
+    aspect: "3:2"
+    motif: figure
+    title: Dhampir portrait
+    brief: "A hooded half-vampire hunter, one eye faintly red, a stake and a silver blade at the belt."
+
+  - id: class-werewolf
+    aspect: "4:3"
+    motif: wolf
+    title: Werewolf class art
+    brief: "A werewolf in Werewolf Form, mid-leap, claws forward. Next to it, a smaller inset of the same character as a great wolf."
+
+  - id: class-vampire
+    aspect: "4:3"
+    motif: fang
+    title: Vampire class art
+    brief: "A vampire casting: black-red fire in one hand, mist curling at the feet, eyes glowing."
+
+  - id: class-hunter
+    aspect: "4:3"
+    motif: bow
+    title: Hunter class art
+    brief: "A hunter kneeling behind cover, aiming a crossbow; snare wire and a bell trap set in the foreground."
+
+  - id: class-occultist
+    aspect: "4:3"
+    motif: eye
+    title: Occultist class art
+    brief: "An occultist in a long coat at a masked ball, half-turned toward the viewer, a notebook in one gloved hand. Behind them, a vampire bends toward a guest's neck. The occultist has already seen it."
+
+  - id: spot-moon
+    aspect: "1:1"
+    motif: moon
+    title: "Spot art: full moon"
+    brief: "Small spot illustration: a full moon through bare branches."
+
+  - id: spot-blood
+    aspect: "1:1"
+    motif: fang
+    title: "Spot art: blood vial"
+    brief: "Small spot illustration: a stoppered glass vial of blood on a silver chain."
+
+  - id: spot-trap
+    aspect: "1:1"
+    motif: bow
+    title: "Spot art: hunter's kit"
+    brief: "Small spot illustration: a spring snare, a bell on a tripwire, and a silver-tipped bolt."
+
+  - id: spot-archive
+    aspect: "1:1"
+    motif: eye
+    title: "Spot art: the file"
+    brief: "Small spot illustration: an open case file with a pinned photograph, a pressed sprig of wolfsbane, a chalk sign and a steel hand mirror."
